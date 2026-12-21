@@ -1,0 +1,4 @@
+anthropic>=2.23,<3
+feedparser>=6.0,<7
+requests>=2.32,<3
+tzdata
