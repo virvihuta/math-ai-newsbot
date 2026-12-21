@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: write   # to commit data/ and state/
 
 concurrency:
   group: newsbot-state
@@ -16,6 +16,8 @@ jobs:
   alert:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    outputs:
+      saved: ${{ steps.save.outputs.saved }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -27,12 +29,24 @@ jobs:
         run: python -m newsbot alert
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
-      - name: Save what was sent
+      - name: Save the results
+        id: save
+        if: ${{ !cancelled() }}
         run: |
-          git add state/state.json
-          git diff --cached --quiet && exit 0
+          git add data state
+          if git diff --cached --quiet; then echo "saved=false" >> "$GITHUB_OUTPUT"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "state: alert $(date -u +%FT%H:%MZ)"
+          git commit -m "alert $(date -u +%FT%H:%MZ)"
           git pull --rebase && git push
+          echo "saved=true" >> "$GITHUB_OUTPUT"
+
+  # Most runs find nothing and save nothing, so the site is only redeployed after a real alert.
+  website:
+    needs: alert
+    if: ${{ !cancelled() && needs.alert.outputs.saved == 'true' }}
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/pages.yml

@@ -5,7 +5,9 @@ from zoneinfo import ZoneInfo
 
 import pytest
 
-from newsbot import config, discord, enrich, flags, llm, main, rank
+import json
+
+from newsbot import config, enrich, flags, llm, main, publish, rank
 from newsbot.models import Item, arxiv_ids_in
 from newsbot.state import State
 
@@ -140,17 +142,68 @@ def test_prefilter_ignores_out_of_range_refs(monkeypatch):
     assert items[0].relevance is None and items[1].relevance == 10
 
 
-# --- Discord ---------------------------------------------------------------------
+# --- saved results for the website ----------------------------------------------
 
-def test_embed_respects_discord_limits():
-    it = paper(title="T" * 400)
+ROME = ZoneInfo(config.TIMEZONE)
+
+
+def _story(it):
     s = llm.write_without_model([it], 1)[0]
-    s.why_it_matters = "w" * 5000
-    e = discord.story_embed(1, s)
-    assert len(e["title"]) <= 256
-    assert all(len(f["value"]) <= 1024 for f in e["fields"])
-    total = len(e["title"]) + len(e["description"]) + sum(len(f["name"]) + len(f["value"]) for f in e["fields"])
-    assert total + len(e["footer"]["text"]) < 6000
+    s.flags = ["Preprint: not peer reviewed yet"]
+    return s
+
+
+def test_story_json_has_every_field_the_page_shows():
+    h = hn("5", url="https://www.reuters.com/x")
+    j = publish.story_json(_story(h))
+    for key in ("title", "one_liner", "why_it_matters", "primary", "hook", "crazy_part", "flags", "hype_risk"):
+        assert key in j
+    assert j["primary"] == {"url": "https://www.reuters.com/x", "is_paper": False}  # coverage, not a paper
+    assert {"label": "HN discussion", "url": "https://news.ycombinator.com/item?id=5"} in j["links"]
+    p = publish.story_json(_story(paper("2612.33333")))
+    assert p["primary"]["is_paper"] and p["areas"] == ["number theory"]
+
+
+def test_runs_are_saved_by_day_with_an_index(tmp_path):
+    store = publish.Store(str(tmp_path))
+    d1 = datetime(2026, 12, 21, 6, 17, tzinfo=ROME)
+    d2 = datetime(2026, 12, 22, 6, 17, tzinfo=ROME)
+    store.add_digest(d1, [_story(paper("1"))], {"scanned": {"arXiv": 10}})
+    store.add_digest(d2, [_story(paper("2")), _story(paper("3"))], {})
+    store.add_alert(d2.replace(hour=14), _story(hn("7")), {})
+    store.add_digest(d2.replace(hour=9), [], {})  # forced re-run: kept, not overwritten
+    day2 = json.loads((tmp_path / "days" / "2026-12-22.json").read_text())
+    assert [len(r["stories"]) for r in day2["digests"]] == [2, 0]
+    assert day2["alerts"][0]["story"]["id"] == "hn:7" and day2["alerts"][0]["at"].startswith("2026-12-22T14:17")
+    index = json.loads((tmp_path / "index.json").read_text())
+    assert [d["date"] for d in index["days"]] == ["2026-12-22", "2026-12-21"]  # newest first
+    assert index["days"][0] == {"date": "2026-12-22", "stories": 0, "has_digest": True, "alerts": 1}
+
+
+def test_crash_shows_on_the_page_until_the_next_good_run(tmp_path):
+    store = publish.Store(str(tmp_path))
+    status = tmp_path / "status.json"
+    store.clear_problem("digest")
+    assert not status.exists()  # a good run with nothing to clear writes nothing
+    store.set_problem("digest", datetime(2026, 12, 22, 6, 17, tzinfo=ROME), "RuntimeError: every source failed")
+    assert "digest" in json.loads(status.read_text())["problems"]
+    store.clear_problem("digest")
+    assert json.loads(status.read_text())["problems"] == {}
+
+
+def test_digest_run_saves_json_and_state(monkeypatch, tmp_path):
+    monkeypatch.setattr(main.sources, "fetch_arxiv", lambda: [paper("2612.44444")])
+    monkeypatch.setattr(main.sources, "fetch_quanta", lambda: [])
+    monkeypatch.setattr(main.sources, "fetch_hn", lambda *a: [])
+    monkeypatch.setattr(main.sources, "fetch_reddit", lambda: [])
+    monkeypatch.setattr(main, "link_works", lambda url: True)
+    st, store = State(str(tmp_path / "s.json")), publish.Store(str(tmp_path / "data"))
+    now = datetime(2026, 12, 22, 6, 17, tzinfo=ROME)
+    main.run_digest(SimpleNamespace(dry_run=False, no_llm=True, force=False), now, st, store)
+    day = json.loads((tmp_path / "data" / "days" / "2026-12-22.json").read_text())
+    assert day["digests"][0]["stories"][0]["id"] == "arxiv:2612.44444"
+    assert day["digests"][0]["meta"]["model_problem"] == "turned off (--no-llm)"
+    assert State(str(tmp_path / "s.json")).already_sent(["arxiv:2612.44444"])
 
 
 # --- schedule and state ------------------------------------------------------------
@@ -166,9 +219,8 @@ def test_digest_waits_for_morning(monkeypatch, tmp_path, hour, expected_fetch):
     monkeypatch.setattr(main.sources, "fetch_quanta", lambda: [])
     monkeypatch.setattr(main.sources, "fetch_hn", lambda *a: [])
     monkeypatch.setattr(main.sources, "fetch_reddit", lambda: [])
-    monkeypatch.setattr(main.discord, "post", lambda *a, **k: None)
     now = datetime(2026, 12, 22, hour, 17, tzinfo=ZoneInfo(config.TIMEZONE))
-    main.run_digest(_args(), now, State(str(tmp_path / "s.json")))
+    main.run_digest(_args(), now, State(str(tmp_path / "s.json")), publish.Store(str(tmp_path / "data")))
     assert bool(called) == expected_fetch
 
 
@@ -177,18 +229,19 @@ def test_digest_only_once_per_day(monkeypatch, tmp_path):
     st.record("digest", date(2026, 12, 22), ["arxiv:1"])
     monkeypatch.setattr(main.sources, "fetch_arxiv", lambda: pytest.fail("should not fetch"))
     now = datetime(2026, 12, 22, 7, 17, tzinfo=ZoneInfo(config.TIMEZONE))
-    main.run_digest(_args(), now, st)
+    main.run_digest(_args(), now, st, publish.Store(str(tmp_path / "data")))
 
 
 def test_alert_cap_and_quiet_hours(monkeypatch, tmp_path):
     monkeypatch.setattr(main.sources, "fetch_hn", lambda *a: pytest.fail("should not fetch"))
     st = State(str(tmp_path / "s.json"))
     night = datetime(2026, 12, 22, 2, 7, tzinfo=ZoneInfo(config.TIMEZONE))
-    main.run_alert(_args(), night, st)
+    store = publish.Store(str(tmp_path / "data"))
+    main.run_alert(_args(), night, st, store)
     st.record("alert", date(2026, 12, 22), ["hn:1"])
     st.record("alert", date(2026, 12, 22), ["hn:2"])
     noon = datetime(2026, 12, 22, 12, 7, tzinfo=ZoneInfo(config.TIMEZONE))
-    main.run_alert(_args(), noon, st)
+    main.run_alert(_args(), noon, st, store)
 
 
 def test_state_prunes_old_entries(tmp_path):

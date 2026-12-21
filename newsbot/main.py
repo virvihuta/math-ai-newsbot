@@ -3,7 +3,8 @@
     python -m newsbot digest            # the 07:00 digest (skips itself if too early or already sent)
     python -m newsbot alert             # breaking-news check (runs every 30 minutes)
 
-Options: --dry-run prints instead of posting and saves nothing; --no-llm uses the free
+Results go to data/ as JSON (see publish.py); the workflows commit them and redeploy the
+website. Options: --dry-run prints the stories and saves nothing; --no-llm uses the free
 rules-only version; --force ignores the time-of-day and once-a-day checks.
 """
 from __future__ import annotations
@@ -15,7 +16,7 @@ import traceback
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
-from . import config, discord, enrich, flags, llm, rank, sources
+from . import config, enrich, flags, llm, publish, rank, sources
 from .net import link_works
 from .models import Item, Story
 from .state import State
@@ -76,19 +77,28 @@ class Run:
                 s.flags.insert(0, "The primary link did not load when checked")
         return stories
 
+    def meta(self) -> dict:
+        """What the page shows under each digest or alert."""
+        return {
+            "scanned": self.counts,
+            "unavailable": self.down,
+            "model_problem": self.llm_problem,
+            "cost_usd": round(llm.spent_usd, 4),
+        }
+
     def footer(self) -> str:
         scanned = " · ".join(f"{k} {v}" for k, v in self.counts.items())
         parts = [f"Scanned {sum(self.counts.values()):,} items ({scanned})."]
         if self.down:
             parts.append(f"Unavailable today: {', '.join(self.down)}.")
         if self.llm_problem:
-            parts.append(f"⚠️ No model used ({self.llm_problem}): rules-only version, hooks are placeholders.")
+            parts.append(f"No model used ({self.llm_problem}): rules-only version, hooks are placeholders.")
         elif llm.spent_usd:
             parts.append(f"Model cost ~${llm.spent_usd:.3f}.")
         return " ".join(parts)
 
 
-def run_digest(args, now: datetime, state: State) -> None:
+def run_digest(args, now: datetime, state: State, store: publish.Store) -> None:
     today = now.date()
     if not args.force:
         if now.hour < config.DIGEST_EARLIEST_HOUR:
@@ -126,17 +136,14 @@ def run_digest(args, now: datetime, state: State) -> None:
         log.info("  %5.2f  %-6s %s", it.score, "+".join(it.sources), it.title[:90])
 
     stories = run.write(finalists, config.DIGEST_STORIES) if finalists else []
-    header = f"📰 **Math & AI digest · {now.strftime('%a %d %b')}**"
-    if not stories:
-        discord.post(f"{header}\nQuiet day: nothing worth a reel.\n-# {run.footer()}", dry_run=args.dry_run)
-    else:
-        discord.post(f"{header}\n-# {run.footer()}", dry_run=args.dry_run)
-        for n, s in enumerate(stories, 1):
-            discord.post("", [discord.story_embed(n, s)], dry_run=args.dry_run)
-
+    log.info("digest: %d stories. %s", len(stories), run.footer())
+    if args.dry_run:
+        print(f"Math & AI digest · {now.strftime('%a %d %b')}\n{run.footer()}")
+        print("\n".join(publish.as_text(s, n) for n, s in enumerate(stories, 1)) or "Quiet day.", flush=True)
+        return
+    store.add_digest(now, stories, run.meta())
     state.record("digest", today, [i for s in stories for i in s.item.all_ids])
-    if not args.dry_run:
-        state.save(today)
+    state.save(today)
 
 
 def is_big(it: Item) -> bool:
@@ -146,7 +153,7 @@ def is_big(it: Item) -> bool:
     return pts >= config.ALERT_HN_MIN_POINTS or (vel >= config.ALERT_HN_MIN_VELOCITY and age >= 0.5)
 
 
-def run_alert(args, now: datetime, state: State) -> None:
+def run_alert(args, now: datetime, state: State, store: publish.Store) -> None:
     today = now.date()
     start, end = config.QUIET_HOURS
     if not args.force:
@@ -177,36 +184,37 @@ def run_alert(args, now: datetime, state: State) -> None:
         log.info("%d big stories, none relevant enough to alert", len(items))
         return
     best = max(big, key=rank.score)
-    stories = run.write([best], 1)
-    discord.post(f"🚨 **Breaking** · {now.strftime('%H:%M')}\n-# {run.footer()}",
-                 [discord.story_embed(1, stories[0])], dry_run=args.dry_run)
+    story = run.write([best], 1)[0]
+    log.info("alert: %s. %s", best.title, run.footer())
+    if args.dry_run:
+        print(f"Breaking · {now.strftime('%H:%M')}\n{run.footer()}{publish.as_text(story, 1)}", flush=True)
+        return
+    store.add_alert(now, story, run.meta())
     state.record("alert", today, best.all_ids)
-    if not args.dry_run:
-        state.save(today)
+    state.save(today)
 
 
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="newsbot")
     p.add_argument("mode", choices=["digest", "alert"])
-    p.add_argument("--dry-run", action="store_true", help="print instead of posting; save nothing")
+    p.add_argument("--dry-run", action="store_true", help="print the stories; save nothing")
     p.add_argument("--no-llm", action="store_true", help="free rules-only version")
     p.add_argument("--force", action="store_true", help="ignore time-of-day and once-a-day checks")
     args = p.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
 
     now = datetime.now(ZoneInfo(config.TIMEZONE))
-    state = State()
+    state, store = State(), publish.Store()
     try:
-        (run_digest if args.mode == "digest" else run_alert)(args, now, state)
+        (run_digest if args.mode == "digest" else run_alert)(args, now, state, store)
+        if not args.dry_run:
+            store.clear_problem(args.mode)
         return 0
-    except Exception as exc:  # noqa: BLE001 - report every crash to Discord, then fail the run
+    except Exception as exc:  # noqa: BLE001 - show every crash on the page, then fail the run
         traceback.print_exc()
         if not args.dry_run:
-            try:
-                discord.post(f"🛠️ newsbot `{args.mode}` failed: `{type(exc).__name__}: {str(exc)[:300]}`. "
-                             "Details are in the GitHub Actions log.")
-            except Exception:  # noqa: BLE001
-                pass
+            # The site is public: the exception type and a short message only, never the environment.
+            store.set_problem(args.mode, now, f"{type(exc).__name__}: {str(exc)[:200]}")
         return 1
 
 

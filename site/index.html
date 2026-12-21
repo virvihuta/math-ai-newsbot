@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; manifest-src 'self'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <title>Math &amp; AI digest</title>
+  <meta name="description" content="Daily math and AI stories with reel hooks.">
+  <meta name="theme-color" content="#14161f">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Math News">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <div>
+        <h1>Math &amp; AI digest</h1>
+        <p class="updated" id="updated">Loading…</p>
+      </div>
+      <button class="refresh" id="refresh" type="button" aria-label="Refresh">↻</button>
+    </div>
+  </header>
+
+  <main>
+    <div id="problems"></div>
+
+    <section id="alerts-section" aria-labelledby="alerts-title">
+      <h2 id="alerts-title"><span class="dot" aria-hidden="true"></span>Alerts</h2>
+      <div id="alerts"></div>
+    </section>
+
+    <section id="today-section" aria-labelledby="today-title">
+      <h2 id="today-title">Today's top 5</h2>
+      <p class="run-meta" id="today-meta"></p>
+      <div id="today"></div>
+    </section>
+
+    <section id="past-section" aria-labelledby="past-title">
+      <h2 id="past-title">Past days</h2>
+      <div id="past"></div>
+      <button class="more" id="more" type="button" hidden>Show older days</button>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

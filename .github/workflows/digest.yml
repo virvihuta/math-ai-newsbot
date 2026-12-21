@@ -3,27 +3,29 @@ name: Daily digest
 on:
   schedule:
     # Two runs each morning. One of them is 06:17 in Rome in both winter and summer
-    # time; the bot sends on the first run after 06:00 and skips the other.
+    # time; the bot runs on the first one after 06:00 and skips the other.
     # (:17 avoids the top of the hour, when GitHub's scheduler is busiest.)
     - cron: "17 4,5 * * *"
   workflow_dispatch:
     inputs:
       force:
-        description: "Send now, even if today's digest was already sent"
+        description: "Run now, even if today's digest is already done"
         type: boolean
         default: false
 
 permissions:
-  contents: write   # to commit state/state.json
+  contents: write   # to commit data/ and state/
 
 concurrency:
-  group: newsbot-state   # shared with the alerts workflow, so they never edit state at once
+  group: newsbot-state   # shared with the alerts workflow, so they never edit the data at once
   cancel-in-progress: false
 
 jobs:
   digest:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    outputs:
+      saved: ${{ steps.save.outputs.saved }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -31,16 +33,27 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
-      - name: Build and send the digest
+      - name: Build the digest
         run: python -m newsbot digest ${{ inputs.force && '--force' || '' }}
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
-      - name: Save what was sent
+      - name: Save the results
+        id: save
+        if: ${{ !cancelled() }}   # also after a crash, so the page can show what went wrong
         run: |
-          git add state/state.json
-          git diff --cached --quiet && exit 0
+          git add data state
+          if git diff --cached --quiet; then echo "saved=false" >> "$GITHUB_OUTPUT"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "state: digest $(date -u +%F)"
+          git commit -m "digest $(date -u +%F)"
           git pull --rebase && git push
+          echo "saved=true" >> "$GITHUB_OUTPUT"
+
+  website:
+    needs: digest
+    if: ${{ !cancelled() && (needs.digest.outputs.saved == 'true' || github.event_name == 'workflow_dispatch') }}
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/pages.yml

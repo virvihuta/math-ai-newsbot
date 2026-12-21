@@ -1,0 +1,42 @@
+name: Website
+
+# Publishes site/ plus the results in data/ to GitHub Pages.
+# The digest and alerts workflows call this after a run that saved something new;
+# it also runs by itself when the page code in site/ changes.
+
+on:
+  workflow_call:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["site/**", ".github/workflows/pages.yml"]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref }}   # the branch tip, so it includes the results the run just committed
+      - name: Build the site
+        run: |
+          mkdir _site
+          cp -R site/. _site/
+          cp -R data _site/data
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v5

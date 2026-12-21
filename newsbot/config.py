@@ -69,6 +69,7 @@ FINALISTS = {"arxiv_math": 10, "arxiv_ai": 6, "news": 12}
 
 # --- Housekeeping -----------------------------------------------------------
 STATE_PATH = "state/state.json"
+DATA_DIR = "data"              # results for the website: data/days/<date>.json, kept forever
 STATE_KEEP_DAYS = 21
 USER_AGENT = "math-ai-newsbot/0.1 (personal news digest; github actions)"
 HTTP_TIMEOUT = 20
