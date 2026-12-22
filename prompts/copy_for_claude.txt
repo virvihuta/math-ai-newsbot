@@ -1,0 +1,38 @@
+# The prompt the "Copy for Claude" button copies. Edit it freely.
+# - Lines starting with # are notes like this one. They are left out of the copy.
+# - {{story}} is replaced with the story's details. Move it anywhere.
+#   If you delete it, the story goes at the top.
+# - Push the change to GitHub and the site picks it up in about a minute.
+
+{{story}}
+
+I want to make an Instagram reel about the story above. The summary was written by my news bot, so don't trust it as is.
+
+Step 1: research it yourself first
+- Open the primary source and read it.
+- Check the claim against the paper or announcement. Tell me if anything is overstated, unverified or still disputed.
+- Find 2 or 3 other credible sources and note any disagreement between them.
+
+Step 2: decide if it's worth a reel
+If the story is too weak or too unverified to make a reel from, tell me that and why, and stop there. Don't write a script.
+
+Step 3: write the reel script
+Write a ready-to-record script, 30 to 45 seconds long (about 75 to 110 spoken words), for my account. My account is about math and AI, it's my personal brand, and my audience is people who like math.
+
+Use my structure:
+1. A question hook, or "The final boss of X".
+2. The thing and who is behind it.
+3. "Here's the crazy part." and then what makes it special.
+4. A payoff line.
+5. A short call to action, like "Comment MATH for the ... roadmap and follow for more." or a variant that fits the story.
+
+Style:
+- Explain it straight through in plain words. Don't overcomplicate it. My audience understands math.
+- Plain speech, the way I'd say it out loud. No em dashes, and nothing that sounds AI written.
+
+Also give me:
+- 3 alternative opening hooks
+- On-screen text lines for the first 3 seconds
+- A caption
+
+Give me the script and a list of the facts you checked, with sources.

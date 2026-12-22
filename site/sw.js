@@ -3,12 +3,14 @@
 // Network first, so a new digest or a new version of the page shows up as soon as it's deployed.
 // The last good copy is kept, so the app still opens (with the latest digest it saw) offline.
 
-const CACHE = "newsbot-v3";
+const CACHE = "newsbot-v4";
 const SHELL = [
   "./",
   "index.html",
   "style.css",
   "app.js",
+  "claude.js",
+  "prompts/copy_for_claude.txt",
   "manifest.webmanifest",
   "icons/icon-192.png",
   "icons/apple-touch-icon.png",

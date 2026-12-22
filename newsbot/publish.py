@@ -48,6 +48,7 @@ def story_json(s: Story) -> dict:
         "topics": it.topics,
         "badges": badges(s),
         "title": it.title,
+        "published": it.published.isoformat() if it.published else None,
         "one_liner": s.one_liner,
         "why_it_matters": s.why_it_matters,
         "primary": {"url": s.primary_url, "is_paper": s.primary_url in it.primary_candidates},

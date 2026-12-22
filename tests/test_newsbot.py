@@ -1,6 +1,9 @@
 """Offline tests: no network, no API key. Run with `pytest -q`."""
 import json
+import shutil
+import subprocess
 import time
+from pathlib import Path
 from datetime import date, datetime, timedelta, timezone
 from types import SimpleNamespace
 from zoneinfo import ZoneInfo
@@ -358,6 +361,8 @@ def test_story_json_has_every_field_the_page_shows():
         assert key in j
     assert j["primary"] == {"url": "https://www.reuters.com/x", "is_paper": False}  # coverage, not a paper
     assert {"label": "HN discussion", "url": "https://news.ycombinator.com/item?id=5"} in j["links"]
+    assert j["published"] is None  # HN item with no date: the page says "not recorded"
+
     p = publish.story_json(_story(paper("2612.33333")))
     assert p["primary"]["is_paper"] and p["areas"] == ["number theory"]
 
@@ -449,3 +454,75 @@ def test_state_prunes_old_entries(tmp_path):
     st.save(date(2026, 12, 21))
     again = State(str(tmp_path / "s.json"))
     assert again.already_sent(["arxiv:new"]) and not again.already_sent(["arxiv:old"])
+
+
+# --- Copy for Claude --------------------------------------------------------------
+
+ROOT = Path(__file__).resolve().parent.parent
+PROMPT_FILE = ROOT / "prompts" / "copy_for_claude.txt"
+
+
+def test_copy_for_claude_prompt_file_has_every_instruction():
+    text = PROMPT_FILE.read_text()
+    assert "{{story}}" in text
+    for must in ("primary source", "2 or 3 other credible sources", "30 to 45 seconds", "The final boss of X",
+                 "Here's the crazy part.", "Comment MATH", "3 alternative opening hooks",
+                 "first 3 seconds", "caption", "No em dashes", "too weak or too unverified"):
+        assert must in text, must
+    assert "\u2014" not in text  # the prompt itself has no em dashes either
+    assert text.rstrip().endswith("Give me the script and a list of the facts you checked, with sources.")
+
+
+def test_site_ships_the_prompt_file():
+    assert "cp -R prompts _site/prompts" in (ROOT / ".github/workflows/pages.yml").read_text()
+    sw = (ROOT / "site/sw.js").read_text()
+    assert '"prompts/copy_for_claude.txt"' in sw and '"claude.js"' in sw  # works offline too
+    html = (ROOT / "site/index.html").read_text()
+    assert html.index("claude.js") < html.index("app.js")
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="needs Node.js")
+def test_copy_for_claude_text():
+    story = {
+        "headline": "AI proves a 40-year-old graph conjecture",
+        "title": "A proof of the $k$-colouring conjecture",
+        "topics": ["math", "ai"],
+        "badges": ["math related", "unverified"],
+        "published": "2026-12-21T23:30:00+00:00",
+        "one_liner": "Researchers say a model found the key lemma; cost was $&100.",
+        "why_it_matters": "First open problem of this size closed with AI help.",
+        "primary": {"url": "https://arxiv.org/abs/2612.40000", "is_paper": True},
+        "links": [{"label": "HN discussion", "url": "https://news.ycombinator.com/item?id=9"},
+                  {"label": "Bad", "url": "javascript:alert(1)"}],
+        "flags": ["Preprint: not peer reviewed yet"],
+        "verification_label": "Preprint",
+        "hype_risk": "high",
+    }
+    script = """
+      const c = require(process.argv[1]);
+      const fs = require("fs");
+      const [template, story] = [fs.readFileSync(process.argv[2], "utf8"), JSON.parse(process.argv[3])];
+      process.stdout.write(JSON.stringify({
+        full: c.claudePrompt(template, story, { foundAt: "2026-12-22T05:20:00Z" }),
+        old: c.storyBlock({ headline: "Old story", primary: {} }, { topics: ["math"], foundAt: "2026-12-20T05:20:00Z" }),
+      }));
+    """
+    out = subprocess.run(["node", "-e", script, str(ROOT / "site/claude.js"), str(PROMPT_FILE), json.dumps(story)],
+                         capture_output=True, text=True, check=True).stdout
+    got = json.loads(out)
+    full = got["full"]
+    for line in ("Headline: AI proves a 40-year-old graph conjecture", "Tag: Math + AI",
+                 "Published: 22 Dec 2026",  # 23:30 UTC is the next day in Rome
+                 "Original title: A proof of the $k$-colouring conjecture",
+                 "What happened: Researchers say a model found the key lemma; cost was $&100.",
+                 "Why it matters: First open problem", "Primary source: https://arxiv.org/abs/2612.40000",
+                 "- HN discussion: https://news.ycombinator.com/item?id=9", "Badges: math related, unverified",
+                 "- Preprint: not peer reviewed yet", "Bot's rating: Preprint, hype risk high"):
+        assert line in full, line
+    assert "javascript:" not in full and "{{story}}" not in full
+    assert not any(l.lstrip().startswith("#") for l in full.splitlines())  # notes are left out
+    assert full.index("THE STORY") < full.index("Step 1") < full.index("Here's the crazy part.")
+    assert full.endswith("Give me the script and a list of the facts you checked, with sources.")
+    # Stories saved before the publish date was recorded
+    assert "Published: not recorded (my bot found it on 20 Dec 2026)" in got["old"]
+    assert "Primary source: none found" in got["old"] and "Red flags: none found automatically" in got["old"]

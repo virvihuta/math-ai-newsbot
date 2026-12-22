@@ -1,15 +1,15 @@
 name: Website
 
-# Publishes site/ plus the results in data/ to GitHub Pages.
+# Publishes site/ plus the results in data/ and the prompt in prompts/ to GitHub Pages.
 # The digest and alerts workflows call this after a run that saved something new;
-# it also runs by itself when the page code in site/ changes.
+# it also runs by itself when the page code in site/ or the prompt in prompts/ changes.
 
 on:
   workflow_call:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["site/**", ".github/workflows/pages.yml"]
+    paths: ["site/**", "prompts/**", ".github/workflows/pages.yml"]
 
 permissions:
   contents: read
@@ -35,6 +35,7 @@ jobs:
           mkdir _site
           cp -R site/. _site/
           cp -R data _site/data
+          cp -R prompts _site/prompts
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site

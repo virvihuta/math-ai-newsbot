@@ -15,6 +15,11 @@ news with a math angle) or **unverified**. Tap a card to open it:
 - a **reel hook** and a "Here's the crazy part." line, in the reel structure
 - **red flags**: preprint, self-reported benchmarks, a famous problem claimed by one author, hype wording, no primary source found, a link that didn't load
 - a **Copy hook** button
+- a **Copy for Claude** button (alert cards have it too): it copies the story (headline, tag,
+  date, summary, why it matters, sources, badges and red flags) together with a ready prompt.
+  Paste it into a new Claude chat and Claude checks the story against its sources first, then
+  writes a 30 to 45 second reel script in your structure, or tells you the story is too weak
+  for a reel.
 
 The page shows alerts at the top as red cards, then today's top 5, then past days (closed until
 you tap them). The **All / Math / AI** buttons at the top filter every section, and the page
@@ -107,8 +112,8 @@ General → Workflow permissions* and choose **Read and write permissions**.
 - `state/state.json`: story ids already shown, so nothing repeats (pruned after 21 days).
 
 The workflows commit these, then redeploy the site. An alerts check that finds nothing
-commits and deploys nothing. The page code lives in [`site/`](site/); a change there
-redeploys by itself through the *Website* workflow.
+commits and deploys nothing. The page code lives in [`site/`](site/); a change there, or
+to the prompt in [`prompts/`](prompts/), redeploys by itself through the *Website* workflow.
 
 ## When something breaks
 
@@ -141,6 +146,17 @@ python3 -m http.server -d _site 8000    # then open http://localhost:8000
 Everything lives in [`newsbot/config.py`](newsbot/config.py): area weights, alert thresholds,
 quiet hours, how many stories, and the models. The writing rules and hook style are in
 [`newsbot/prompts.py`](newsbot/prompts.py).
+
+### The Copy for Claude prompt
+
+The instructions the **Copy for Claude** button copies are in
+[`prompts/copy_for_claude.txt`](prompts/copy_for_claude.txt), a plain text file. Edit it on
+GitHub (open the file, click the pencil, commit) or on your laptop and push. The site picks up
+the new text in about a minute; tap ↻ if your phone still copies the old one.
+
+- `{{story}}` is where the story's details go. Move it anywhere; if you delete it, the story
+  goes at the top.
+- Lines starting with `#` are notes for you and are left out of the copy.
 
 ## Cost
 

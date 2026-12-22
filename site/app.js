@@ -14,6 +14,7 @@ let pastShown = 0;
 let lastLoad = 0;
 let updatedAt = null;            // when new results last arrived (data/index.json "updated")
 let filter = "all";              // all | math | ai
+let claudeTemplate = null;       // prompts/copy_for_claude.txt, loaded ahead so copying needs no wait
 try { filter = localStorage.getItem("filter") || "all"; } catch { /* private mode */ }
 
 // --- small helpers ------------------------------------------------------------
@@ -148,19 +149,40 @@ function badgesOf(s) {
   return s.hype_risk === "high" ? ["unverified"] : [];
 }
 
-function copyButton(text) {
-  const btn = el("button", { class: "copy", type: "button" }, "Copy hook");
-  btn.addEventListener("click", async () => {
+// getText runs inside the tap, with no waiting before the copy: phones only allow
+// copying straight from a tap. It returns [text, toast message].
+function copyButton(label, getText, cls = "copy") {
+  const btn = el("button", { class: cls, type: "button" }, label);
+  btn.addEventListener("click", async (e) => {
+    e.stopPropagation();
+    const [text, message] = getText();
     const ok = await copyText(text || "");
     btn.textContent = ok ? "Copied ✓" : "Copy failed";
     btn.classList.toggle("done", ok);
-    if (ok) toast("Hook copied");
-    setTimeout(() => { btn.textContent = "Copy hook"; btn.classList.remove("done"); }, 1800);
+    if (ok) toast(message);
+    setTimeout(() => { btn.textContent = label; btn.classList.remove("done"); }, 1800);
   });
   return btn;
 }
 
-function storyCard(s, { alertLabel } = {}) {
+function claudeButton(s, foundAt) {
+  return copyButton("Copy for Claude", () => {
+    const opts = { topics: topicsOf(s), badges: badgesOf(s), foundAt };
+    if (claudeTemplate == null) {
+      return [CopyForClaude.storyBlock(s, opts), "Copied the story only: the prompt didn't load. Tap ↻"];
+    }
+    return [CopyForClaude.claudePrompt(claudeTemplate, s, opts), "Copied for Claude: paste it in a new chat"];
+  }, "copy alt");
+}
+
+async function loadClaudeTemplate() {
+  try {
+    const r = await fetch("prompts/copy_for_claude.txt", { cache: "no-cache" });
+    if (r.ok) claudeTemplate = await r.text();
+  } catch { /* offline: keep the copy we have, if any */ }
+}
+
+function storyCard(s, { alertLabel, foundAt } = {}) {
   const topics = topicsOf(s);
   const flags = Array.isArray(s.flags) ? s.flags : [];
   const card = el("details", { class: alertLabel ? "story alert" : "story", "data-topics": topics.join(" ") });
@@ -195,7 +217,9 @@ function storyCard(s, { alertLabel } = {}) {
       el("p", { class: "label" }, "Reel hook"),
       el("p", { class: "hook-line" }, s.hook),
       s.crazy_part ? el("p", { class: "crazy" }, el("strong", {}, "Here's the crazy part. "), s.crazy_part) : null,
-      copyButton(s.hook)),
+      el("div", { class: "actions" },
+        copyButton("Copy hook", () => [s.hook, "Hook copied"]),
+        claudeButton(s, foundAt))),
 
     flags.length
       ? el("div", { class: "block redflags" },
@@ -265,7 +289,7 @@ function modelBanner(run) {
 }
 
 function digestList(run) {
-  return storyList((run.stories || []).map((s) => storyCard(s)), "Quiet day: nothing worth a reel.");
+  return storyList((run.stories || []).map((s) => storyCard(s, { foundAt: run.at })), "Quiet day: nothing worth a reel.");
 }
 
 function earlierRuns(digests) {
@@ -277,6 +301,7 @@ function earlierRuns(digests) {
 
 function alertCards(day, today) {
   return (day.alerts || []).slice().reverse().map((a) => storyCard(a.story, {
+    foundAt: a.at,
     alertLabel: `Breaking · ${day.date === today ? "" : fmtDay(day.date) + " · "}${fmtTime(a.at)}`,
   }));
 }
@@ -387,6 +412,7 @@ async function refresh() {
   const btn = $("refresh");
   btn.classList.add("spinning");
   dayCache.clear();
+  loadClaudeTemplate();
   try {
     await render();
   } catch (err) {
