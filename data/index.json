@@ -1,4 +1,11 @@
 {
- "updated": null,
- "days": []
+ "updated": "2026-12-22T12:33:41+01:00",
+ "days": [
+  {
+   "date": "2026-12-22",
+   "stories": 5,
+   "has_digest": true,
+   "alerts": 0
+  }
+ ]
 }

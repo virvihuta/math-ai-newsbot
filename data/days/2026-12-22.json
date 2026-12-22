@@ -1,0 +1,181 @@
+{
+ "date": "2026-12-22",
+ "digests": [
+  {
+   "at": "2026-12-22T12:33:41+01:00",
+   "meta": {
+    "scanned": {
+     "arXiv": 1990,
+     "Quanta": 2,
+     "Hacker News": 66
+    },
+    "unavailable": [],
+    "model_problem": "no API key",
+    "cost_usd": 0.0
+   },
+   "stories": [
+    {
+     "id": "arxiv:2612.33466",
+     "title": "Lean Proofs of Two Generalizations of the Brocard-Ramanujan Conjecture",
+     "one_liner": "We give unconditional, machine-checked proofs in Lean 4 of two classifications that generalize the Brocard-Ramanujan conjecture and resolve equations (9) and (10) of Kihel and Luca (2008) as well as...",
+     "why_it_matters": "New number theory preprint, 1 author. No outside coverage yet.",
+     "primary": {
+      "url": "https://arxiv.org/abs/2612.33466",
+      "is_paper": true
+     },
+     "hook": "Is this the biggest number theory result this week?",
+     "crazy_part": "",
+     "flags": [
+      "Preprint: not peer reviewed yet"
+     ],
+     "verification": "preprint",
+     "verification_label": "Preprint (not peer reviewed)",
+     "hype_risk": "low",
+     "links": [],
+     "sources": [
+      "arxiv"
+     ],
+     "areas": [
+      "number theory"
+     ],
+     "authors": [
+      "Florent Tariolle"
+     ],
+     "score": 11.62,
+     "written_by": "rules"
+    },
+    {
+     "id": "arxiv:2612.31683",
+     "title": "What Formal and Natural-Language Representations of Mathematics Share: A Lean-Verified Analysis through the Lens of the Platonic Representation Hypothesis",
+     "one_liner": "If two theorems have similar representations in Lean, do their English descriptions also have similar representations?",
+     "why_it_matters": "New machine learning preprint, 1 author. No outside coverage yet.",
+     "primary": {
+      "url": "https://arxiv.org/abs/2612.31683",
+      "is_paper": true
+     },
+     "hook": "Is this the biggest machine learning result this week?",
+     "crazy_part": "",
+     "flags": [
+      "Preprint: not peer reviewed yet"
+     ],
+     "verification": "preprint",
+     "verification_label": "Preprint (not peer reviewed)",
+     "hype_risk": "low",
+     "links": [],
+     "sources": [
+      "arxiv"
+     ],
+     "areas": [
+      "machine learning",
+      "AI"
+     ],
+     "authors": [
+      "Fatih Kutlu"
+     ],
+     "score": 8.55,
+     "written_by": "rules"
+    },
+    {
+     "id": "hn:51002983",
+     "title": "I'm canceling my Anthropic Max subscription",
+     "one_liner": "In light of Anthropic’s recent restrictions on mathematics, research, biology, and security, I’ve decided I can no longer contribute to its revenue.",
+     "why_it_matters": "Hacker News: 448 points, 108 comments, 4.0h old.",
+     "primary": {
+      "url": "https://news.ycombinator.com/item?id=51002983",
+      "is_paper": false
+     },
+     "hook": "Did you see this? I'm canceling my Anthropic Max subscription",
+     "crazy_part": "",
+     "flags": [
+      "No primary source found: the link is coverage, not the paper",
+      "Only one source so far"
+     ],
+     "verification": "community_discussion",
+     "verification_label": "Community discussion",
+     "hype_risk": "medium",
+     "links": [],
+     "sources": [
+      "hn"
+     ],
+     "areas": [],
+     "authors": [],
+     "score": 8.44,
+     "written_by": "rules"
+    },
+    {
+     "id": "arxiv:2612.33488",
+     "title": "Odd prime labelings of Cartesian products and a proof of the Carter-Fox conjecture",
+     "one_liner": "We prove that every stacked prism $C_k\\square P_n$ admits a bijection to the first $kn$ positive odd integers with coprime labels on adjacent vertices, resolving a conjecture of Carter and...",
+     "why_it_matters": "New combinatorics preprint, 6 authors. No outside coverage yet.",
+     "primary": {
+      "url": "https://arxiv.org/abs/2612.33488",
+      "is_paper": true
+     },
+     "hook": "Is this the biggest combinatorics result this week?",
+     "crazy_part": "",
+     "flags": [
+      "Preprint: not peer reviewed yet"
+     ],
+     "verification": "preprint",
+     "verification_label": "Preprint (not peer reviewed)",
+     "hype_risk": "low",
+     "links": [],
+     "sources": [
+      "arxiv"
+     ],
+     "areas": [
+      "combinatorics",
+      "number theory"
+     ],
+     "authors": [
+      "Qi Chen",
+      "Kevin Douglas Cole Jr.",
+      "Yuan Li",
+      "Curtis Velto Mackey Jr.",
+      "Malaysia Areyon Reed",
+      "Via Anne Weber"
+     ],
+     "score": 10.71,
+     "written_by": "rules"
+    },
+    {
+     "id": "arxiv:2612.34760",
+     "title": "Formal Theorem Proving with Lean World Models",
+     "one_liner": "Most recent neural provers write a whole formal proof before Lean checks it, so they run open-loop: without intermediate observations, a wrong assumption about the proof state can derail the...",
+     "why_it_matters": "New AI preprint, 8 authors. No outside coverage yet.",
+     "primary": {
+      "url": "https://arxiv.org/abs/2612.34760",
+      "is_paper": true
+     },
+     "hook": "Is this the biggest AI result this week?",
+     "crazy_part": "",
+     "flags": [
+      "Preprint: not peer reviewed yet"
+     ],
+     "verification": "preprint",
+     "verification_label": "Preprint (not peer reviewed)",
+     "hype_risk": "low",
+     "links": [],
+     "sources": [
+      "arxiv"
+     ],
+     "areas": [
+      "AI",
+      "machine learning"
+     ],
+     "authors": [
+      "Lazar Milikic",
+      "Etienne Bamas",
+      "Vladyslav Shashkov",
+      "Rares-Darius Buhai",
+      "Radu Vintan",
+      "Ola Svensson"
+     ],
+     "score": 8.55,
+     "written_by": "rules"
+    }
+   ]
+  }
+ ],
+ "alerts": []
+}
