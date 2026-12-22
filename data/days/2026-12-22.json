@@ -202,7 +202,6 @@
      "crazy_part": "The paper shows the expected number of distinct partial sums is (1-1/e)n plus an O(log n) error, for every finite abelian group of order n. The author says all theorems, lemmas and remarks are formally verified in Lean 4 with Mathlib.",
      "flags": [
       "Preprint: not peer reviewed yet",
-      "Preprint, not peer reviewed",
       "The Lean verification claim comes from the abstract and should be checked in the repository",
       "Single author"
      ],
@@ -224,7 +223,7 @@
     },
     {
      "id": "arxiv:2612.32282",
-     "title": "A Short Certified Proof of Kalai's $3^d$ Conjecture in Dimension Five",
+     "title": "A Short Certified Proof of Kalai's 3ᵈ Conjecture in Dimension Five",
      "one_liner": "De Loera and coauthors present a short proof that centrally symmetric 5-dimensional polytopes have at least 243 faces, and describe formalizing it in Lean with AI agents.",
      "why_it_matters": "This is the dimension-five case of Kalai's 3^d conjecture, with a Lean formalization built with AI agents. It shows what AI-assisted verification looks like on a geometry problem.",
      "primary": {
@@ -235,7 +234,6 @@
      "crazy_part": "The minimum of 243 faces is achieved precisely by Hanner polytopes. The team also describes formalizing the proof in Lean with the help of AI agents.",
      "flags": [
       "Preprint: not peer reviewed yet",
-      "Preprint, not peer reviewed",
       "Only dimension five, not the full conjecture",
       "The extent of the AI's role is not specified in the text"
      ],
@@ -262,7 +260,7 @@
     },
     {
      "id": "arxiv:2612.33339",
-     "title": "A proof of the Bollob\\'as--Leader conjecture on subsequence sums",
+     "title": "A proof of the Bollobás–Leader conjecture on subsequence sums",
      "one_liner": "Peng, Wang and Zeng claim a full proof of the Bollobás–Leader conjecture on minimum subsequence sums of zero-sum-free sequences over C_n ⊕ C_n.",
      "why_it_matters": "This is a 1999 conjecture in zero-sum theory, at the border of combinatorics and number theory. The paper also claims a more general bound for C_a ⊕ C_b.",
      "primary": {
@@ -273,7 +271,6 @@
      "crazy_part": "The conjecture says that for length n+k over C_n ⊕ C_n, the minimum is (k+2)n-1. The authors claim to prove it in full and extend it to C_a ⊕ C_b with a | b.",
      "flags": [
       "Preprint: not peer reviewed yet",
-      "Preprint, not peer reviewed",
       "Needs expert checking before calling it settled"
      ],
      "verification": "preprint",
@@ -297,7 +294,7 @@
     },
     {
      "id": "arxiv:2612.35052",
-     "title": "The maximum size of a Sidon set in $\\mathbb F_2^{11}$",
+     "title": "The maximum size of a Sidon set in 𝔽₂¹¹",
      "one_liner": "Vladislav Grauman reports that the maximum size of a Sidon set in F_2^11 is 48, improving the previous upper bound of 58.",
      "why_it_matters": "It is a concrete extremal result that mixes Walsh coefficients, linear programming certificates and exhaustive search. It is equivalent to the nonexistence of a binary linear [48,37,5] code.",
      "primary": {
@@ -308,7 +305,6 @@
      "crazy_part": "The claimed answer is 48, down from a previous upper bound of 58. The paper says this is equivalent to there being no binary linear [48,37,5] code, and it also gives bounds for APN maps and for F_2^12.",
      "flags": [
       "Preprint: not peer reviewed yet",
-      "Preprint, not peer reviewed",
       "Relies on computer searches, which need independent verification"
      ],
      "verification": "preprint",
@@ -340,7 +336,6 @@
      "crazy_part": "For degree D at least 2 in absolute value, the paper claims liminf P_n(f)/D^n is at least 1/8. It does this by counting intersections of iterate graphs in S^2×S^2.",
      "flags": [
       "Preprint: not peer reviewed yet",
-      "Preprint, not peer reviewed",
       "Single author, claim needs expert review"
      ],
      "verification": "preprint",

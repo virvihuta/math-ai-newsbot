@@ -3,7 +3,7 @@
 // Network first, so a new digest or a new version of the page shows up as soon as it's deployed.
 // The last good copy is kept, so the app still opens (with the latest digest it saw) offline.
 
-const CACHE = "newsbot-v1";
+const CACHE = "newsbot-v2";
 const SHELL = [
   "./",
   "index.html",

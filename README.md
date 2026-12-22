@@ -133,9 +133,11 @@ log, and the site shows each digest's cost under its heading.
 
 ## Known limits (v1)
 
-- **GitHub can start scheduled runs late** when it's busy, sometimes by hours. The digest runs
-  twice each morning to cover for this. Alerts can still arrive late; a free Cloudflare
-  scheduled trigger fixes this and is the next step.
+- **GitHub can start scheduled runs late or skip them** when it's busy, sometimes by hours.
+  The digest gets eight tries each morning (every 30 minutes from 06:17 Rome time) and runs
+  on the first one that starts, so it usually still arrives early. The time at the top of the
+  page shows when it last changed. Alerts can still arrive late or be missed; fixing that
+  needs an outside scheduler, which would mean another account.
 - **r/math** answers with 404 or 429 to automated readers right now. The bot tries every
   morning and skips it quietly.
 - Coming next: lab blogs (Anthropic, OpenAI, Google DeepMind), then Mastodon and Bluesky

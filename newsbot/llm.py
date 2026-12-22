@@ -13,6 +13,7 @@ import re
 import anthropic
 
 from . import config, prompts
+from . import flags as rules
 from .models import VERIFICATION_LABELS, Item, Story
 
 log = logging.getLogger(__name__)
@@ -227,9 +228,8 @@ def write(items: list[Item], n: int) -> list[Story]:
         flags = list(it.flags)
         if it.primary_candidates and url not in it.primary_candidates:
             flags.append("Linked to coverage, not the paper: check the article for the source")
-        for c in s.get("concerns", [])[:3]:
-            if c and c not in flags:
-                flags.append(c)
+        new = [c for c in s.get("concerns", []) if c and c.strip() and not rules.is_repeat(c, flags)]
+        flags.extend(new[:3])
         stories.append(Story(
             item=it, primary_url=url, one_liner=s["one_liner"], why_it_matters=s["why_it_matters"],
             hook=s["hook"], crazy_part=s["crazy_part"], verification=s["verification"],

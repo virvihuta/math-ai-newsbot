@@ -71,7 +71,8 @@ a { color: inherit; }
 }
 .top h1 { margin: 0; font-size: 1.15rem; letter-spacing: .01em; }
 .top h1::before { content: "∑ "; color: #f5b83d; font-family: Georgia, "Times New Roman", serif; }
-.updated { margin: 2px 0 0; font-size: .8rem; color: #a9acb8; }
+.updated { margin: 2px 0 0; font-size: .85rem; color: #d3d5de; font-variant-numeric: tabular-nums; }
+.updated.stale { color: #f5b83d; }
 .refresh {
   border: 1px solid #3a3e4c;
   background: transparent;

@@ -8,6 +8,7 @@ import pytest
 import json
 
 from newsbot import config, enrich, flags, llm, main, publish, rank
+from newsbot.tex import tidy
 from newsbot.models import Item, arxiv_ids_in
 from newsbot.state import State
 
@@ -45,6 +46,18 @@ def test_lab_blog_counts_as_primary():
     assert enrich.is_primary_domain("https://openai.com/index/voyager/")
     assert enrich.is_primary_domain("https://www.nature.com/articles/s41586-026-1")
     assert not enrich.is_primary_domain("https://www.reuters.com/tech/x")
+
+
+@pytest.mark.parametrize("raw,clean", [
+    (r"A proof of the Bollob\'as--Leader conjecture", "A proof of the Bollobás–Leader conjecture"),
+    (r"The maximum size of a Sidon set in $\mathbb F_2^{11}$", "The maximum size of a Sidon set in 𝔽₂¹¹"),
+    (r"Kalai's $3^d$ Conjecture", "Kalai's 3ᵈ Conjecture"),
+    (r"Sets in $\{0,1\}^n$ with $\varepsilon \le 1/2$", "Sets in {0,1}ⁿ with ε ≤ 1/2"),
+    (r"Erd\H{o}s and $O(n\log n)$", "Erdős and O(n log n)"),
+    ("A plain title (2026)", "A plain title (2026)"),
+])
+def test_latex_in_titles_becomes_plain_text(raw, clean):
+    assert tidy(raw) == clean
 
 
 # --- merging and ranking -------------------------------------------------------
@@ -99,6 +112,14 @@ def test_news_without_primary_source_is_flagged():
     assert "Only one source so far" in got
 
 
+def test_model_concern_that_repeats_a_rule_flag_is_dropped():
+    have = ["Preprint: not peer reviewed yet"]
+    assert flags.is_repeat("Preprint, not peer reviewed", have)
+    assert flags.is_repeat("Not yet peer-reviewed", have)
+    assert not flags.is_repeat("Relies on computer searches, which need independent verification", have)
+    assert not flags.is_repeat("Single author, claim needs expert review", have)
+
+
 # --- the writer can't invent links or stories ------------------------------------
 
 def test_writer_output_is_validated(monkeypatch):
@@ -109,7 +130,7 @@ def test_writer_output_is_validated(monkeypatch):
          "crazy_part": "x", "verification": "preprint", "hype_risk": "low", "concerns": []},  # bad ref
         {"ref": 1, "primary_link": 99, "one_liner": "Two authors post a bound.", "why_it_matters": "W",
          "hook": "The final boss of number theory?", "crazy_part": "C", "verification": "preprint",
-         "hype_risk": "medium", "concerns": ["Abstract is vague"]},
+         "hype_risk": "medium", "concerns": ["Abstract is vague", "Preprint, not peer reviewed"]},
         {"ref": 1, "primary_link": 1, "one_liner": "dup", "why_it_matters": "x", "hook": "x",
          "crazy_part": "x", "verification": "preprint", "hype_risk": "low", "concerns": []},  # repeat
         {"ref": 2, "primary_link": 1, "one_liner": "News", "why_it_matters": "W", "hook": "H",

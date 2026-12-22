@@ -2,10 +2,11 @@ name: Daily digest
 
 on:
   schedule:
-    # Two runs each morning. One of them is 06:17 in Rome in both winter and summer
-    # time; the bot runs on the first one after 06:00 and skips the other.
-    # (:17 avoids the top of the hour, when GitHub's scheduler is busiest.)
-    - cron: "17 4,5 * * *"
+    # Eight tries each morning, every 30 minutes from 04:17 to 07:47 UTC, because GitHub
+    # often starts scheduled runs hours late or drops them. The bot runs the digest on the
+    # first try at or after 06:00 Rome time and the others stop after a few seconds, so the
+    # extras cost nothing. (:17 and :47 avoid the top of the hour, when GitHub is busiest.)
+    - cron: "17,47 4-7 * * *"
   workflow_dispatch:
     inputs:
       force:

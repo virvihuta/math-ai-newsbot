@@ -13,6 +13,7 @@ let pastDays = [];
 let pastShown = 0;
 let lastLoad = 0;
 let flagIds = 0;
+let updatedAt = null;            // when new results last arrived (data/index.json "updated")
 
 // --- small helpers ------------------------------------------------------------
 
@@ -67,6 +68,28 @@ function fmtTime(isoDateTime) {
 
 function plural(n, word, many = `${word}s`) {
   return `${n} ${n === 1 ? word : many}`;
+}
+
+function ago(ms) {
+  const min = Math.round(ms / 60000);
+  if (min < 1) return "just now";
+  if (min < 60) return `${min} min ago`;
+  const h = Math.floor(min / 60);
+  if (h < 24) return `${h} h ago`;
+  return `${plural(Math.floor(h / 24), "day")} ago`;
+}
+
+function showUpdated() {
+  const box = $("updated");
+  if (!updatedAt) {
+    box.textContent = "No runs yet";
+    return;
+  }
+  const date = updatedAt.slice(0, 10);
+  const age = Date.now() - new Date(updatedAt).getTime();
+  const day = date === romeToday() ? "today" : fmtDay(date);
+  box.textContent = `Last updated ${day} ${fmtTime(updatedAt)} · ${ago(age)}`;
+  box.classList.toggle("stale", age > 26 * 3600 * 1000);  // no new digest for over a day
 }
 
 async function getJSON(path) {
@@ -283,9 +306,8 @@ async function render() {
   const top = topDate === today ? todayFile : topFile;
 
   renderProblems(status);
-  $("updated").textContent = index.updated
-    ? `Updated ${fmtDay(index.updated.slice(0, 10))}, ${fmtTime(index.updated)}`
-    : "No runs yet";
+  updatedAt = index.updated || null;
+  showUpdated();
 
   // Alerts: today's, plus those from the day of the digest shown below if that isn't today.
   const alerts = [
@@ -336,6 +358,7 @@ async function refresh() {
 }
 
 $("refresh").addEventListener("click", refresh);
+setInterval(showUpdated, 60 * 1000);
 $("more").addEventListener("click", showMorePast);
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "visible" && Date.now() - lastLoad > STALE_MS) refresh();

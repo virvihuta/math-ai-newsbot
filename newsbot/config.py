@@ -4,9 +4,9 @@ TIMEZONE = "Europe/Rome"
 
 # --- Daily digest -----------------------------------------------------------
 DIGEST_STORIES = 5
-# The workflow runs twice each morning (so it survives summer/winter time and
-# GitHub's late cron starts). The digest is sent on the first run at or after
-# this local hour, and only once per day.
+# The workflow tries eight times each morning (so it survives summer/winter time and
+# GitHub's late or skipped cron starts). The digest runs on the first try at or
+# after this local hour, and only once per day.
 DIGEST_EARLIEST_HOUR = 6
 
 # --- Breaking-news alerts ---------------------------------------------------

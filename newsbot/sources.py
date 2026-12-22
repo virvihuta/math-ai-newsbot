@@ -11,6 +11,7 @@ from urllib.parse import urlparse
 import feedparser
 
 from . import config, net
+from .tex import tidy
 from .models import Item, arxiv_ids_in
 
 _TAG_RE = re.compile(r"<[^>]+>")
@@ -56,9 +57,9 @@ def fetch_arxiv() -> list[Item]:
         item = Item(
             id=f"arxiv:{aid}",
             source="arxiv",
-            title=strip_html(e.title),
+            title=tidy(strip_html(e.title)),
             url=f"https://arxiv.org/abs/{aid}",
-            summary=strip_html(summary),
+            summary=tidy(strip_html(summary)),
             authors=authors,
             categories=cats,
             published=_parsed_time(e.get("published_parsed")),

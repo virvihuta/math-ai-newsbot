@@ -45,3 +45,29 @@ def rule_flags(item: Item) -> list[str]:
     if len(set(item.sources)) == 1 and item.source in ("hn", "reddit"):
         flags.append("Only one source so far")
     return flags
+
+
+# Model concerns that say the same thing as a rule flag, in other words.
+_TOPICS = {
+    "preprint": re.compile(r"preprint|peer[- ]?review|not (?:yet )?(?:been )?(?:refereed|reviewed|published)"),
+    "primary": re.compile(r"no primary|primary source|coverage,? not the paper|links? to coverage"),
+    "benchmark": re.compile(r"self[- ]reported|benchmark"),
+    "one_source": re.compile(r"only one (?:source|outlet)|single (?:source|outlet)"),
+    "hype": re.compile(r"hype|sensational"),
+}
+_WORD = re.compile(r"[a-z0-9]+")
+_STOP = {"the", "a", "an", "of", "and", "or", "is", "are", "be", "to", "in", "on", "for", "not", "yet", "it", "this", "that", "by", "so", "far", "check"}
+
+
+def is_repeat(new: str, existing: list[str]) -> bool:
+    """True when a model concern only restates a flag the story already has."""
+    low = new.lower()
+    for pattern in _TOPICS.values():
+        if pattern.search(low) and any(pattern.search(f.lower()) for f in existing):
+            return True
+    words = set(_WORD.findall(low)) - _STOP
+    for f in existing:
+        other = set(_WORD.findall(f.lower())) - _STOP
+        if words and len(words & other) / len(words) >= 0.6:
+            return True
+    return False
