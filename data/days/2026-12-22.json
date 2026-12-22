@@ -783,6 +783,216 @@
      "written_by": "claude-sonnet-5-5"
     }
    ]
+  },
+  {
+   "at": "2026-12-22T14:57:04+01:00",
+   "meta": {
+    "scanned": {
+     "arXiv": 1990,
+     "Quanta": 2,
+     "Hacker News": 68,
+     "Hugging Face": 8,
+     "Anthropic": 5,
+     "OpenAI": 3,
+     "Google DeepMind": 0,
+     "Meta AI": 0,
+     "Mistral": 0
+    },
+    "unavailable": [],
+    "model_problem": "",
+    "cost_usd": 0.0543
+   },
+   "stories": [
+    {
+     "id": "lab:anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+     "headline": "Anthropic releases Claude Opus 5.6 and Sonnet 5.6 models",
+     "topics": [
+      "ai"
+     ],
+     "badges": [
+      "big"
+     ],
+     "title": "Introducing Claude Opus 5.6 and Claude Sonnet 5.6",
+     "one_liner": "Anthropic announced Claude Opus 5.6 and Claude Sonnet 5.6, pitched at complex coding and 3D design (Opus) and everyday reports, reviews and bug fixes (Sonnet).",
+     "why_it_matters": "A new frontier model release from a major lab. The post excerpt gives no math benchmarks, so any math claims need separate checking.",
+     "primary": {
+      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "is_paper": true
+     },
+     "hook": "Anthropic just shipped two new Claude models. What changed?",
+     "crazy_part": "Opus 5.6 is described as bringing new depth to complex coding and 3D design, while Sonnet 5.6 targets everyday reports, reviews and bug fixes.",
+     "flags": [
+      "The excerpt contains no benchmark numbers or math results."
+     ],
+     "verification": "company_claim",
+     "verification_label": "Company or lab claim",
+     "hype_risk": "low",
+     "links": [],
+     "sources": [
+      "Anthropic",
+      "Hacker News"
+     ],
+     "areas": [],
+     "authors": [
+      "Anthropic"
+     ],
+     "score": 12.5,
+     "written_by": "claude-sonnet-5-5"
+    },
+    {
+     "id": "hn:50999499",
+     "headline": "Mathematician reports Opus 5.6 blocks number theory and algebraic geometry research",
+     "topics": [
+      "ai"
+     ],
+     "badges": [
+      "big",
+      "math related",
+      "unverified"
+     ],
+     "title": "Opus 5.6 blocks any research in number theory and algebraic geometry",
+     "one_liner": "A post on Twitter, discussed on Hacker News, claims Claude Opus 5.6 blocks research in number theory and algebraic geometry.",
+     "why_it_matters": "If true, it would directly affect mathematicians using AI for research in those fields. The details are unclear from the title alone.",
+     "primary": {
+      "url": "https://twitter.com/littmath/status/2135122318204526837",
+      "is_paper": false
+     },
+     "hook": "Can an AI refuse to do number theory?",
+     "crazy_part": "The title claims Opus 5.6 blocks any research in number theory and algebraic geometry.",
+     "flags": [
+      "No primary source found: the link is coverage, not the paper",
+      "Only one source so far",
+      "Only the title is available, so what is actually blocked and why is unknown.",
+      "Could be a safety filter misfire rather than a deliberate policy."
+     ],
+     "verification": "community_discussion",
+     "verification_label": "Community discussion",
+     "hype_risk": "high",
+     "links": [
+      {
+       "label": "HN discussion",
+       "url": "https://news.ycombinator.com/item?id=50999499"
+      }
+     ],
+     "sources": [
+      "Hacker News"
+     ],
+     "areas": [],
+     "authors": [],
+     "score": 11.0,
+     "written_by": "claude-sonnet-5-5"
+    },
+    {
+     "id": "hn:50989626",
+     "headline": "Terence Tao writes about AI and the future of mathematics",
+     "topics": [
+      "math"
+     ],
+     "badges": [
+      "big",
+      "unverified"
+     ],
+     "title": "I am not afraid for the future of mathematics",
+     "one_liner": "Terence Tao posted an essay titled 'I am not afraid for the future of mathematics', linked to 'AI and the infinite beach of mathematics'.",
+     "why_it_matters": "Tao's view on AI in mathematics carries weight with a university-level audience.",
+     "primary": {
+      "url": "https://terrytao.wordpress.com/2026/12/20/ai-and-the-infinite-beach-of-mathematics/",
+      "is_paper": true
+     },
+     "hook": "Is AI the end of mathematics?",
+     "crazy_part": "Tao frames mathematics as an infinite beach, and says he is not afraid for its future.",
+     "flags": [
+      "Only one source so far",
+      "Only the title and URL are available, so the actual arguments are not confirmed here."
+     ],
+     "verification": "news_coverage_only",
+     "verification_label": "News coverage only",
+     "hype_risk": "low",
+     "links": [
+      {
+       "label": "HN discussion",
+       "url": "https://news.ycombinator.com/item?id=50989626"
+      }
+     ],
+     "sources": [
+      "Hacker News"
+     ],
+     "areas": [],
+     "authors": [],
+     "score": 10.87,
+     "written_by": "claude-sonnet-5-5"
+    },
+    {
+     "id": "arxiv:2612.32324",
+     "headline": "Paper claims maximum Stanley-Wilf limit grows like exp of root k, formalized in Lean",
+     "topics": [
+      "math"
+     ],
+     "badges": [],
+     "title": "The maximum and typical Stanley-Wilf limits have the same exponent",
+     "one_liner": "Jesse Geneson claims the maximum Stanley-Wilf limit for length-k patterns is exp(k^(1/2+o(1))), with proofs formalized in Lean.",
+     "why_it_matters": "It pins down the growth exponent for a central quantity in permutation patterns. A Lean formalization adds confidence.",
+     "primary": {
+      "url": "https://arxiv.org/abs/2612.32324",
+      "is_paper": true
+     },
+     "hook": "How fast can pattern avoidance grow?",
+     "crazy_part": "The paper also claims that for each fixed 0<α<1/2, the number of length-k permutations with limit at most exp(k^α) is (k!)^(2α+o(1)).",
+     "flags": [
+      "Preprint: not peer reviewed yet"
+     ],
+     "verification": "preprint",
+     "verification_label": "Preprint (not peer reviewed)",
+     "hype_risk": "low",
+     "links": [],
+     "sources": [
+      "arXiv"
+     ],
+     "areas": [
+      "combinatorics"
+     ],
+     "authors": [
+      "Jesse Geneson"
+     ],
+     "score": 6.5,
+     "written_by": "claude-sonnet-5-5"
+    },
+    {
+     "id": "arxiv:2612.31375",
+     "headline": "Preprint studies Collatz-like maps and singles out multiplier three, with Lean proofs",
+     "topics": [
+      "math"
+     ],
+     "badges": [],
+     "title": "Three is a Magic Number: Minimum-budget coalescence in generalised Collatz maps -the exceptional case of multiplier three",
+     "one_liner": "Russell Beale studies when trajectories of generalised Collatz maps merge and reports that multiplier three behaves differently from odd multipliers 5 and up.",
+     "why_it_matters": "It looks at how Collatz differs from similar maps, and formalizes the main arithmetic results in Lean 4.",
+     "primary": {
+      "url": "https://arxiv.org/abs/2612.31375",
+      "is_paper": true
+     },
+     "hook": "Why is 3 special in the Collatz map?",
+     "crazy_part": "For a=3 mergers exist for every odd-step count, but for odd a≥5 the count is bounded. The paper says this does not imply Collatz convergence.",
+     "flags": [
+      "Preprint: not peer reviewed yet"
+     ],
+     "verification": "preprint",
+     "verification_label": "Preprint (not peer reviewed)",
+     "hype_risk": "low",
+     "links": [],
+     "sources": [
+      "arXiv"
+     ],
+     "areas": [
+      "number theory"
+     ],
+     "authors": [
+      "Russell Beale"
+     ],
+     "score": 6.5,
+     "written_by": "claude-sonnet-5-5"
+    }
+   ]
   }
  ],
  "alerts": []
