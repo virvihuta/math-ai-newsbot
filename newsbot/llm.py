@@ -95,9 +95,12 @@ PREFILTER_SCHEMA = {
                 "properties": {
                     "ref": {"type": "integer"},
                     "score": {"type": "integer"},
+                    "topics": {"type": "array", "items": {"type": "string", "enum": ["math", "ai"]}},
+                    "big": {"type": "boolean"},
+                    "math_related": {"type": "boolean"},
                     "why": {"type": "string"},
                 },
-                "required": ["ref", "score", "why"],
+                "required": ["ref", "score", "topics", "big", "math_related", "why"],
                 "additionalProperties": False,
             },
         }
@@ -110,9 +113,11 @@ PREFILTER_SCHEMA = {
 def _prefilter_line(ref: int, it: Item) -> str:
     if it.source == "arxiv":
         return f"{ref}. {it.title} [{', '.join(it.categories[:3])}]"
-    bits = [it.source]
+    bits = [it.signals.get("lab") or it.source]
     if it.signals.get("points"):
         bits.append(f"{it.signals['points']} pts")
+    if it.signals.get("upvotes"):
+        bits.append(f"{it.signals['upvotes']} upvotes")
     if it.signals.get("domain"):
         bits.append(it.signals["domain"])
     if it.categories:
@@ -127,7 +132,9 @@ def prefilter(items: list[Item], group: str, keep: int) -> None:
         return
     lines = "\n".join(_prefilter_line(i, it) for i, it in enumerate(items, 1))
     labels = {"arxiv_math": "new arXiv math papers", "arxiv_ai": "new arXiv AI/ML papers",
-              "news": "news links (Hacker News, Quanta Magazine, r/math)"}
+              "news": "news links (Hacker News, Quanta Magazine, r/math)",
+              "labs": "new posts on AI lab blogs (Anthropic, OpenAI, Google DeepMind, Meta AI, Mistral)",
+              "hf": "AI papers trending on Hugging Face Daily Papers"}
     user = f"Candidates: {labels.get(group, group)}. Return at most {keep} picks.\n\n{lines}"
     data = _json_call(config.PREFILTER_MODEL, prompts.PREFILTER_SYSTEM, user,
                       PREFILTER_SCHEMA, effort="low", max_tokens=8000)
@@ -137,6 +144,10 @@ def prefilter(items: list[Item], group: str, keep: int) -> None:
             it = items[ref - 1]
             it.relevance = float(max(1, min(10, pick.get("score", 0))))
             it.relevance_why = str(pick.get("why", ""))[:120]
+            it.big = bool(pick.get("big"))
+            it.math_related = bool(pick.get("math_related"))
+            if not it.topics:   # news links have no tag from their source; arXiv, labs etc. keep theirs
+                it.add_topics(pick.get("topics") or [])
 
 
 # --- Writer ------------------------------------------------------------------
@@ -151,6 +162,7 @@ WRITER_SCHEMA = {
                 "properties": {
                     "ref": {"type": "integer"},
                     "primary_link": {"type": "integer"},
+                    "headline": {"type": "string"},
                     "one_liner": {"type": "string"},
                     "why_it_matters": {"type": "string"},
                     "hook": {"type": "string"},
@@ -159,7 +171,7 @@ WRITER_SCHEMA = {
                     "hype_risk": {"type": "string", "enum": ["low", "medium", "high"]},
                     "concerns": {"type": "array", "items": {"type": "string"}},
                 },
-                "required": ["ref", "primary_link", "one_liner", "why_it_matters", "hook",
+                "required": ["ref", "primary_link", "headline", "one_liner", "why_it_matters", "hook",
                              "crazy_part", "verification", "hype_risk", "concerns"],
                 "additionalProperties": False,
             },
@@ -183,9 +195,19 @@ def _signals(it: Item) -> str:
     if s.get("points"):
         parts.append(f"Hacker News: {s['points']} points, {s.get('comments', 0)} comments, "
                      f"{s.get('age_hours')}h old")
+    if s.get("upvotes"):
+        parts.append(f"Hugging Face Daily Papers: {s['upvotes']} upvotes")
+    if s.get("lab"):
+        parts.append(f"official post on the {s['lab']} blog")
     if "quanta" in it.sources:
         parts.append("covered by Quanta Magazine")
     return "; ".join(parts) or "none"
+
+
+def tags_line(it: Item) -> str:
+    tags = " + ".join(t.capitalize() if t == "math" else "AI" for t in it.topics) or "untagged"
+    extra = [w for w, on in (("big news", it.big), ("AI with a math angle", it.math_related)) if on]
+    return tags + (f" ({', '.join(extra)})" if extra else "")
 
 
 def candidates_block(items: list[Item]) -> str:
@@ -198,6 +220,7 @@ def candidates_block(items: list[Item]) -> str:
         out.append(
             f'<candidate ref="{ref}">\n'
             f"title: {it.title}\n"
+            f"tags: {tags_line(it)}\n"
             f"found in: {', '.join(it.sources)}\n"
             f"authors: {_authors(it)}\n"
             f"categories: {', '.join(it.categories) or '-'}\n"
@@ -210,7 +233,14 @@ def candidates_block(items: list[Item]) -> str:
     return "\n\n".join(out)
 
 
+def _short(text: str, max_words: int = 10) -> str:
+    words = text.split()
+    return " ".join(words[:max_words]) + ("…" if len(words) > max_words else "")
+
+
 def write(items: list[Item], n: int) -> list[Story]:
+    """Up to n stories, best first. The digest asks for a few more than it shows and
+    picks the final 5 with the Math/AI mix (rank.choose_mix)."""
     user = prompts.writer_request(n, candidates_block(items))
     data = _json_call(config.WRITER_MODEL, prompts.WRITER_SYSTEM, user, WRITER_SCHEMA,
                       effort="medium", max_tokens=16000, with_fallbacks=True)
@@ -234,6 +264,7 @@ def write(items: list[Item], n: int) -> list[Story]:
             item=it, primary_url=url, one_liner=s["one_liner"], why_it_matters=s["why_it_matters"],
             hook=s["hook"], crazy_part=s["crazy_part"], verification=s["verification"],
             hype_risk=s["hype_risk"], flags=flags, written_by=config.WRITER_MODEL,
+            headline=_short(s.get("headline", "").strip(), 16) or _short(it.title),
         ))
         if len(stories) == n:
             break
@@ -271,7 +302,8 @@ def _why_without_model(it: Item) -> str:
     area = next((config.AREA_NAMES[c] for c in it.categories if c in config.AREA_NAMES), None)
     n = len(it.authors)
     who = f"{n} author{'s' if n != 1 else ''}" if n else "unknown authors"
-    return f"New {area or 'math'} preprint, {who}. No outside coverage yet."
+    kind = area or ("AI" if it.topics == ["ai"] else "math")
+    return f"New {kind} preprint, {who}. No outside coverage yet."
 
 
 def write_without_model(items: list[Item], n: int) -> list[Story]:
@@ -279,8 +311,10 @@ def write_without_model(items: list[Item], n: int) -> list[Story]:
     stories = []
     for it in _round_robin(items)[:n]:
         area = next((config.AREA_NAMES[c] for c in it.categories if c in config.AREA_NAMES), None)
-        if it.source == "arxiv":
+        if it.source in ("arxiv", "hf"):
             verification = "preprint"
+        elif it.source == "lab":
+            verification = "company_claim"
         elif "quanta" in it.sources:
             verification = "news_coverage_only"
         else:
@@ -291,6 +325,7 @@ def write_without_model(items: list[Item], n: int) -> list[Story]:
             one_liner=_first_sentence(it.summary) if it.summary else it.title,
             why_it_matters=_why_without_model(it),
             hook=f"Is this the biggest {area} result this week?" if area else f"Did you see this? {it.title}",
+            headline=_short(it.title),
             crazy_part="",
             verification=verification,
             hype_risk="high" if len(it.flags) >= 3 else "medium" if len(it.flags) == 2 else "low",

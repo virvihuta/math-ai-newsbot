@@ -66,6 +66,7 @@ def fetch_arxiv() -> list[Item]:
             group="arxiv_math" if is_math else "arxiv_ai",
             arxiv_ids=[aid],
             signals={"announce_type": e.get("arxiv_announce_type")},
+            topics=(["math"] if is_math else []) + (["ai"] if any(c.startswith("cs.") for c in cats) else []),
         )
         item.add_primary(item.url)
         items.append(item)
@@ -136,8 +137,15 @@ def fetch_quanta(window_days: float = config.QUANTA_WINDOW_DAYS) -> list[Item]:
             categories=[t.term for t in e.get("tags", [])],
             published=published,
             group="news",
+            topics=_quanta_topics([t.term for t in e.get("tags", [])]),
         ))
     return items
+
+
+def _quanta_topics(tags: list[str]) -> list[str]:
+    topics = (["math"] if "Mathematics" in tags else []) + (["ai"] if "artificial intelligence" in
+                                                             " ".join(tags).lower() else [])
+    return topics  # empty for other sections: the pre-filter decides
 
 
 # --- r/math (best effort) ------------------------------------------------------
@@ -154,5 +162,136 @@ def fetch_reddit() -> list[Item]:
             published=_parsed_time(e.get("updated_parsed")),
             group="news",
             arxiv_ids=arxiv_ids_in(e.get("summary", "")),
+            topics=["math"],
         ))
+    return items
+
+
+# --- AI lab blogs ----------------------------------------------------------------
+
+_MONTH_DATE = re.compile(r"(January|February|March|April|May|June|July|August|September|October|"
+                         r"November|December) (\d{1,2}), (20\d\d)")
+
+
+def _meta(html_text: str, key: str) -> str:
+    for pattern in (rf'<meta[^>]+(?:property|name)="{re.escape(key)}"[^>]+content="([^"]*)"',
+                    rf'<meta[^>]+content="([^"]*)"[^>]+(?:property|name)="{re.escape(key)}"'):
+        m = re.search(pattern, html_text)
+        if m:
+            return html.unescape(m.group(1)).strip()
+    return ""
+
+
+def _iso(text: str) -> datetime | None:
+    try:
+        dt = datetime.fromisoformat(text.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
+
+
+def _page(url: str) -> dict:
+    """Title, description and publish date of one blog post, from its HTML."""
+    text = net.get(url).text[:3_000_000]
+    published = _iso(_meta(text, "article:published_time"))
+    date_only = False
+    if not published:
+        m = re.search(r'"datePublished"\s*:\s*"([^"]+)"', text)
+        published = _iso(m.group(1)) if m else None
+    if not published:
+        m = _MONTH_DATE.search(text)
+        if m:
+            published = datetime.strptime(" ".join(m.groups()), "%B %d %Y").replace(tzinfo=timezone.utc)
+            date_only = True
+    title = _meta(text, "og:title") or strip_html((re.search(r"<title>(.*?)</title>", text, re.S) or [None, ""])[1])
+    return {"title": strip_html(title), "summary": strip_html(_meta(text, "og:description")),
+            "published": published, "date_only": date_only}
+
+
+def _lab_posts(name: str, cfg: dict, since: datetime) -> list[dict]:
+    if "rss" in cfg:
+        return [{"url": e.link, "title": strip_html(e.title), "summary": strip_html(e.get("summary", ""))[:1500],
+                 "published": _parsed_time(e.get("published_parsed")), "date_only": False,
+                 "tags": [t.term for t in e.get("tags", [])]}
+                for e in _feed(cfg["rss"]).entries]
+    posts = []
+    if "sitemap" in cfg:
+        xml = net.get(cfg["sitemap"]).text
+        recent = []
+        for loc, lastmod in re.findall(r"<loc>([^<]+)</loc>\s*(?:<lastmod>([^<]+)</lastmod>)?", xml):
+            modified = _iso(lastmod) if lastmod else None
+            if cfg["path"] in loc and modified and modified >= since:
+                recent.append((modified, loc.strip()))
+        for modified, url in sorted(recent, reverse=True)[:config.LAB_MAX_PAGES]:
+            page = _page(url)
+            # Anthropic dates posts by day; a new page's sitemap time is the real time.
+            if page["published"] and page["published"].date() == modified.date():
+                page["published"] = modified
+            posts.append({"url": url, **page})
+    elif "listing" in cfg:
+        listing = net.get(cfg["listing"]).text
+        links = list(dict.fromkeys(re.findall(cfg["link"], listing)))
+        for url in links[:cfg.get("max_pages", config.LAB_MAX_PAGES)]:
+            posts.append({"url": url, **_page(url)})
+    return posts
+
+
+def fetch_lab(name: str, window_hours: float) -> list[Item]:
+    """New posts from one lab's blog. Lab posts are AI news and their own primary source."""
+    cfg = config.LABS[name]
+    since = datetime.now(timezone.utc) - timedelta(hours=window_hours)
+    items = []
+    for post in _lab_posts(name, cfg, since):
+        published, url = post.get("published"), post["url"]
+        if not published or not post.get("title"):
+            continue
+        fresh = published.date() >= since.date() if post.get("date_only") else published >= since
+        if not fresh or (cfg.get("skip") and re.search(cfg["skip"], url)):
+            continue
+        item = Item(
+            id=f"lab:{urlparse(url).netloc.removeprefix('www.')}{urlparse(url).path.rstrip('/')}",
+            source="lab",
+            title=post["title"],
+            url=url,
+            summary=post.get("summary", ""),
+            authors=[name],
+            categories=post.get("tags", [])[:3],
+            published=published,
+            group="labs",
+            signals={"lab": name},
+            topics=["ai"],
+        )
+        item.add_primary(url)
+        items.append(item)
+    return items
+
+
+# --- Hugging Face Daily Papers -----------------------------------------------------
+
+def fetch_hf(window_hours: float = config.HF_WINDOW_HOURS, min_upvotes: int = config.HF_MIN_UPVOTES) -> list[Item]:
+    since = datetime.now(timezone.utc) - timedelta(hours=window_hours)
+    items = []
+    for entry in net.get(config.HF_PAPERS_API).json():
+        paper = entry.get("paper") or {}
+        aid, upvotes = str(paper.get("id", "")), int(paper.get("upvotes") or 0)
+        when = _iso(paper.get("submittedOnDailyAt") or entry.get("publishedAt") or "")
+        if not re.fullmatch(r"\d{4}\.\d{4,5}", aid) or upvotes < min_upvotes or not when or when < since:
+            continue
+        page = f"https://huggingface.co/papers/{aid}"
+        item = Item(
+            id=f"hf:{aid}",
+            source="hf",
+            title=tidy(strip_html(entry.get("title") or paper.get("title") or "")),
+            url=page,
+            summary=tidy(strip_html(paper.get("summary") or entry.get("summary") or ""))[:1500],
+            authors=[a.get("name", "") for a in paper.get("authors", []) if a.get("name")],
+            published=when,
+            group="hf",
+            arxiv_ids=[aid],
+            signals={"upvotes": upvotes},
+            topics=["ai"],
+        )
+        item.add_primary(f"https://arxiv.org/abs/{aid}")
+        item.links["Hugging Face"] = page
+        items.append(item)
     return items

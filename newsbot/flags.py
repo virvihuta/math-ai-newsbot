@@ -36,7 +36,7 @@ def rule_flags(item: Item) -> list[str]:
     if HYPE_WORDS.search(item.title):
         flags.append("Hype wording in the headline")
     if BENCHMARK_WORDS.search(text) and (
-        "cs.AI" in item.categories or "cs.LG" in item.categories
+        "ai" in item.topics or "cs.AI" in item.categories or "cs.LG" in item.categories
         or any(d in u for u in primary for d in COMPANY_DOMAINS)
     ):
         flags.append("Benchmark numbers are self-reported by the authors")

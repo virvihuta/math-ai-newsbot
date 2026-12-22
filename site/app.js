@@ -12,8 +12,9 @@ const dayCache = new Map();
 let pastDays = [];
 let pastShown = 0;
 let lastLoad = 0;
-let flagIds = 0;
 let updatedAt = null;            // when new results last arrived (data/index.json "updated")
+let filter = "all";              // all | math | ai
+try { filter = localStorage.getItem("filter") || "all"; } catch { /* private mode */ }
 
 // --- small helpers ------------------------------------------------------------
 
@@ -134,70 +135,113 @@ async function copyText(text) {
   }
 }
 
-// --- one story ----------------------------------------------------------------
+// --- one story ------------------------------------------------------------------
+// Stories saved before 22 Dec 2026 have no headline, tags or badges: fall back gracefully.
 
-function storyCard(s, { rank, alertLabel } = {}) {
+function topicsOf(s) {
+  if (Array.isArray(s.topics) && s.topics.length) return s.topics.filter((t) => t === "math" || t === "ai");
+  return (s.areas || []).some((a) => a === "AI" || a === "machine learning") ? ["ai"] : ["math"];
+}
+
+function badgesOf(s) {
+  if (Array.isArray(s.badges)) return s.badges;
+  return s.hype_risk === "high" ? ["unverified"] : [];
+}
+
+function copyButton(text) {
+  const btn = el("button", { class: "copy", type: "button" }, "Copy hook");
+  btn.addEventListener("click", async () => {
+    const ok = await copyText(text || "");
+    btn.textContent = ok ? "Copied ✓" : "Copy failed";
+    btn.classList.toggle("done", ok);
+    if (ok) toast("Hook copied");
+    setTimeout(() => { btn.textContent = "Copy hook"; btn.classList.remove("done"); }, 1800);
+  });
+  return btn;
+}
+
+function storyCard(s, { alertLabel } = {}) {
+  const topics = topicsOf(s);
   const flags = Array.isArray(s.flags) ? s.flags : [];
-  const flagsId = `flags-${++flagIds}`;
-  const card = el("article", { class: alertLabel ? "story alert" : "story" });
+  const card = el("details", { class: alertLabel ? "story alert" : "story", "data-topics": topics.join(" ") });
 
-  if (alertLabel) card.append(el("p", { class: "alert-time" }, alertLabel));
+  // The closed card: tag, badges, headline. Enough to know what it is.
+  card.append(el("summary", {},
+    el("div", { class: "chips" },
+      alertLabel ? el("span", { class: "breaking" }, alertLabel) : null,
+      topics.map((t) => el("span", { class: `topic ${t}` }, t === "ai" ? "AI" : "Math")),
+      badgesOf(s).map((b) => el("span", { class: `badge ${b.replace(/\s+/g, "-")}` }, b))),
+    el("p", { class: "headline" }, s.headline || s.title)));
 
-  card.append(el("div", { class: "story-head" },
-    rank ? el("span", { class: "rank", "aria-label": `Story ${rank}` }, rank) : null,
-    el("h3", {}, extLink(s.primary && s.primary.url, s.title))));
-
-  const risk = ["low", "medium", "high"].includes(s.hype_risk) ? s.hype_risk : "medium";
-  card.append(el("ul", { class: "tags" },
-    flags.length ? el("li", {}, el("a", { class: "tag flags", href: `#${flagsId}` }, `⚠ ${plural(flags.length, "red flag")}`)) : null,
-    el("li", { class: `tag risk-${risk}` }, `hype risk: ${risk}`),
-    s.verification_label ? el("li", { class: "tag" }, s.verification_label) : null,
-    ...(s.areas || []).slice(0, 2).map((a) => el("li", { class: "tag" }, a))));
-
-  card.append(el("p", { class: "one-liner" }, s.one_liner));
-
-  card.append(el("div", { class: "block" },
-    el("p", { class: "label" }, "Why it matters"),
-    el("p", {}, s.why_it_matters)));
-
+  // The open card: everything needed to decide and to film.
   const isPaper = s.primary && s.primary.is_paper;
   const url = s.primary && s.primary.url;
-  card.append(el("div", { class: "block source" },
-    el("p", { class: "label" }, isPaper ? "Primary source" : "Source"),
-    el("p", {},
-      extLink(url, `${host(url) || "link"} ↗`),
-      " ",
-      el("span", { class: isPaper ? "kind" : "kind coverage" }, isPaper ? "" : "coverage only, no paper found"))));
-
-  const copyBtn = el("button", { class: "copy", type: "button" }, "Copy hook");
-  copyBtn.addEventListener("click", async () => {
-    const ok = await copyText(s.hook || "");
-    copyBtn.textContent = ok ? "Copied ✓" : "Copy failed";
-    copyBtn.classList.toggle("done", ok);
-    if (ok) toast("Hook copied");
-    setTimeout(() => { copyBtn.textContent = "Copy hook"; copyBtn.classList.remove("done"); }, 1800);
-  });
-  card.append(el("div", { class: "block hook" },
-    el("p", { class: "label" }, "Reel hook"),
-    el("p", { class: "hook-line" }, s.hook),
-    s.crazy_part ? el("p", { class: "crazy" }, el("strong", {}, "Here's the crazy part. "), s.crazy_part) : null,
-    copyBtn));
-
-  if (flags.length) {
-    card.append(el("div", { class: "block redflags", id: flagsId },
-      el("p", { class: "label" }, "⚠ Red flags: check before posting"),
-      el("ul", {}, flags.map((f) => el("li", {}, f)))));
-  } else {
-    card.append(el("div", { class: "block noflags" }, "No automatic red flags. Still read the source before posting."));
-  }
-
+  const risk = ["low", "medium", "high"].includes(s.hype_risk) ? s.hype_risk : "medium";
   const links = (s.links || []).filter((l) => safeUrl(l.url));
-  if (links.length) {
-    card.append(el("div", { class: "more-links" }, links.map((l) => extLink(l.url, `${l.label} ↗`))));
-  }
-  card.append(el("p", { class: "byline" },
-    `${(s.sources || []).join(" + ")} · written by ${s.written_by === "rules" ? "rules (no model)" : s.written_by}`));
+
+  card.append(el("div", { class: "details" },
+    s.one_liner ? el("p", { class: "one-liner" }, s.one_liner) : null,
+
+    el("div", { class: "block" },
+      el("p", { class: "label" }, "Why it matters"),
+      el("p", {}, s.why_it_matters)),
+
+    el("div", { class: "block source" },
+      el("p", { class: "label" }, isPaper ? "Primary source" : "Source: coverage only, no paper found"),
+      el("p", {}, extLink(url, `${host(url) || "link"} ↗`)),
+      el("p", { class: "orig-title" }, s.title)),
+
+    el("div", { class: "block hook" },
+      el("p", { class: "label" }, "Reel hook"),
+      el("p", { class: "hook-line" }, s.hook),
+      s.crazy_part ? el("p", { class: "crazy" }, el("strong", {}, "Here's the crazy part. "), s.crazy_part) : null,
+      copyButton(s.hook)),
+
+    flags.length
+      ? el("div", { class: "block redflags" },
+        el("p", { class: "label" }, `⚠ Red flags: check before posting`),
+        el("ul", {}, flags.map((f) => el("li", {}, f))),
+        el("p", { class: "verdict" }, `${s.verification_label || "Unrated"} · hype risk: ${risk}`))
+      : el("div", { class: "block noflags" },
+        `No automatic red flags. ${s.verification_label || ""} · hype risk: ${risk}. Still read the source.`),
+
+    links.length ? el("div", { class: "more-links" }, links.map((l) => extLink(l.url, `${l.label} ↗`))) : null,
+    el("p", { class: "byline" },
+      `${(s.sources || []).join(" + ")} · written by ${s.written_by === "rules" ? "rules (no model)" : s.written_by}`)));
   return card;
+}
+
+function storyList(cards, emptyText) {
+  return el("div", { class: "stories" }, cards.length ? cards : el("p", { class: "empty" }, emptyText));
+}
+
+// --- the Math / AI filter -------------------------------------------------------
+
+function applyFilter() {
+  for (const b of document.querySelectorAll(".filters button")) {
+    b.setAttribute("aria-pressed", String(b.dataset.filter === filter));
+  }
+  for (const card of document.querySelectorAll(".story")) {
+    card.hidden = filter !== "all" && !card.dataset.topics.split(" ").includes(filter);
+  }
+  for (const list of document.querySelectorAll(".stories")) {
+    const cards = [...list.querySelectorAll(":scope > .story")];
+    let note = list.querySelector(":scope > .filter-empty");
+    if (!cards.length) continue;
+    if (cards.every((c) => c.hidden)) {
+      if (!note) list.append(note = el("p", { class: "empty filter-empty" }));
+      note.textContent = `No ${filter === "ai" ? "AI" : "math"} stories here.`;
+      note.hidden = false;
+    } else if (note) {
+      note.hidden = true;
+    }
+  }
+}
+
+function setFilter(value) {
+  filter = value;
+  try { localStorage.setItem("filter", value); } catch { /* private mode */ }
+  applyFilter();
 }
 
 // --- runs ---------------------------------------------------------------------------
@@ -220,18 +264,15 @@ function modelBanner(run) {
     `${problem}. This is the free rules-only version: hooks are placeholders.`);
 }
 
-function digestStories(run) {
-  if (!run.stories || !run.stories.length) {
-    return [el("p", { class: "empty" }, "Quiet day: nothing worth a reel.")];
-  }
-  return run.stories.map((s, i) => storyCard(s, { rank: i + 1 }));
+function digestList(run) {
+  return storyList((run.stories || []).map((s) => storyCard(s)), "Quiet day: nothing worth a reel.");
 }
 
 function earlierRuns(digests) {
   // A forced re-run on the same day adds a run; the newest is shown first.
   return digests.slice(0, -1).reverse().map((run) => el("details", { class: "earlier" },
     el("summary", {}, `Earlier run at ${fmtTime(run.at)} (${plural(run.stories.length, "story", "stories")})`),
-    digestStories(run)));
+    digestList(run)));
 }
 
 function alertCards(day, today) {
@@ -255,8 +296,8 @@ function renderProblems(status) {
 
 function renderPastDay(info) {
   const body = el("div", { class: "day-body" });
-  const counts = [info.has_digest ? plural(info.stories, "story", "stories") : "no digest", info.alerts ? plural(info.alerts, "alert") : null]
-    .filter(Boolean).join(" · ");
+  const counts = [info.has_digest ? plural(info.stories, "story", "stories") : "no digest",
+    info.alerts ? plural(info.alerts, "alert") : null].filter(Boolean).join(" · ");
   const details = el("details", { class: "day" },
     el("summary", {}, el("span", {}, fmtDay(info.date)), el("span", { class: "count" }, counts)),
     body);
@@ -268,12 +309,13 @@ function renderPastDay(info) {
       const day = await loadDay(info.date);
       loaded = true;
       const parts = [];
-      if (day.alerts.length) parts.push(el("h4", {}, "Alerts"), ...alertCards(day, ""));
+      if (day.alerts.length) parts.push(el("h4", {}, "Alerts"), storyList(alertCards(day, ""), ""));
       if (day.digests.length) {
         const latest = day.digests[day.digests.length - 1];
-        parts.push(el("h4", {}, "Top stories"), modelBanner(latest), ...digestStories(latest), ...earlierRuns(day.digests));
+        parts.push(el("h4", {}, "Top stories"), modelBanner(latest), digestList(latest), ...earlierRuns(day.digests));
       }
       body.replaceChildren(...parts.filter(Boolean));
+      applyFilter();
     } catch {
       body.replaceChildren(el("p", { class: "empty" }, "Couldn't load this day. Try again when you're online."));
     }
@@ -314,7 +356,7 @@ async function render() {
     ...(todayFile ? alertCards(todayFile, today) : []),
     ...(topFile ? alertCards(topFile, today) : []),
   ];
-  $("alerts").replaceChildren(...(alerts.length ? alerts : [el("p", { class: "empty" }, "No breaking news today.")]));
+  $("alerts").replaceChildren(storyList(alerts, "No breaking news today."));
 
   // Top 5
   if (!top) {
@@ -328,15 +370,16 @@ async function render() {
     $("today-title").textContent = isToday ? "Today's top 5" : `Latest top 5 · ${fmtDay(top.date)}`;
     $("today-meta").textContent = metaLine(latest, `${fmtDay(top.date)}, ${fmtTime(latest.at)}`) +
       (isToday ? "" : " · today's digest arrives around 06:15");
-    $("today").replaceChildren(...[modelBanner(latest), ...digestStories(latest), ...earlierRuns(top.digests)].filter(Boolean));
+    $("today").replaceChildren(...[modelBanner(latest), digestList(latest), ...earlierRuns(top.digests)].filter(Boolean));
   }
 
-  // Past days: everything not already shown above
+  // Past days: everything not already shown above, collapsed
   pastDays = days.filter((d) => d.date !== today && d.date !== topDate);
   pastShown = 0;
   $("past").replaceChildren();
   if (!pastDays.length) $("past").append(el("p", { class: "empty" }, "Nothing yet. Older digests collect here."));
   showMorePast();
+  applyFilter();
   lastLoad = Date.now();
 }
 
@@ -358,8 +401,11 @@ async function refresh() {
 }
 
 $("refresh").addEventListener("click", refresh);
-setInterval(showUpdated, 60 * 1000);
 $("more").addEventListener("click", showMorePast);
+for (const b of document.querySelectorAll(".filters button")) {
+  b.addEventListener("click", () => setFilter(b.dataset.filter));
+}
+setInterval(showUpdated, 60 * 1000);
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "visible" && Date.now() - lastLoad > STALE_MS) refresh();
 });
@@ -368,4 +414,5 @@ if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("sw.js").catch((err) => console.warn("service worker:", err));
 }
 
+applyFilter();
 refresh();

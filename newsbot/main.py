@@ -56,6 +56,8 @@ class Run:
                     self.use_llm, self.llm_problem = False, str(exc)
             for it in pool:
                 it.relevance = rank.heuristic_relevance(it) or None
+                if not it.topics:
+                    it.add_topics(rank.heuristic_topics(it))
             ranked = sorted((i for i in pool if i.relevance), key=lambda i: i.relevance, reverse=True)
             for it in ranked[keep:]:
                 it.relevance = None
@@ -113,6 +115,9 @@ def run_digest(args, now: datetime, state: State, store: publish.Store) -> None:
         + run.fetch("Quanta", sources.fetch_quanta)
         + run.fetch("Hacker News", lambda: sources.fetch_hn(config.HN_DIGEST_WINDOW_HOURS, config.HN_DIGEST_MIN_POINTS))
         + run.fetch("r/math", sources.fetch_reddit, quiet=True)
+        + run.fetch("Hugging Face", sources.fetch_hf)
+        + [it for lab in config.LABS
+           for it in run.fetch(lab, lambda lab=lab: sources.fetch_lab(lab, config.LAB_WINDOW_HOURS))]
     )
     if {"arXiv", "Quanta", "Hacker News"} <= set(run.down):
         raise RuntimeError(f"every source failed: {', '.join(run.down)}")
@@ -135,7 +140,8 @@ def run_digest(args, now: datetime, state: State, store: publish.Store) -> None:
     for it in finalists:
         log.info("  %5.2f  %-6s %s", it.score, "+".join(it.sources), it.title[:90])
 
-    stories = run.write(finalists, config.DIGEST_STORIES) if finalists else []
+    ranked = run.write(finalists, config.WRITER_PICKS) if finalists else []
+    stories = rank.choose_mix(ranked, config.DIGEST_STORIES, config.DIGEST_MIN_PER_TOPIC)
     log.info("digest: %d stories. %s", len(stories), run.footer())
     if args.dry_run:
         print(f"Math & AI digest · {now.strftime('%a %d %b')}\n{run.footer()}")
@@ -147,10 +153,21 @@ def run_digest(args, now: datetime, state: State, store: publish.Store) -> None:
 
 
 def is_big(it: Item) -> bool:
-    if it.source == "quanta":
-        return True  # the relevance bar for Quanta is set higher below
+    if it.source in ("quanta", "lab"):
+        return True  # screened by the model below, with a higher bar
     pts, vel, age = (it.signals.get(k, 0) for k in ("points", "velocity", "age_hours"))
     return pts >= config.ALERT_HN_MIN_POINTS or (vel >= config.ALERT_HN_MIN_VELOCITY and age >= 0.5)
+
+
+def alert_worthy(it: Item) -> bool:
+    """Same bar as before for math and HN; AI lab posts must also be marked big by the model."""
+    if not rank.big_enough(it):
+        return False
+    if it.source == "quanta":
+        return (it.relevance or 0) >= config.ALERT_QUANTA_MIN_RELEVANCE
+    if it.source == "lab":
+        return (it.relevance or 0) >= config.ALERT_MIN_RELEVANCE and it.big
+    return (it.relevance or 0) >= config.ALERT_MIN_RELEVANCE
 
 
 def run_alert(args, now: datetime, state: State, store: publish.Store) -> None:
@@ -167,19 +184,19 @@ def run_alert(args, now: datetime, state: State, store: publish.Store) -> None:
     items = (
         run.fetch("Hacker News", lambda: sources.fetch_hn(12, 100))
         + run.fetch("Quanta", lambda: sources.fetch_quanta(window_days=0.5))
+        + [it for lab, cfg in config.LABS.items() if cfg.get("alerts", True)
+           for it in run.fetch(lab, lambda lab=lab: sources.fetch_lab(lab, config.ALERT_LAB_WINDOW_HOURS))]
     )
     items = [i for i in items if is_big(i) and not state.already_sent([i.id])]
     if not items:
         log.info("nothing big right now")
         return
     for it in items:
-        enrich.enrich(it)
+        if it.source != "lab":   # lab posts are their own primary source
+            enrich.enrich(it)
     items = [i for i in rank.merge(items) if not state.already_sent(i.all_ids)]
-    run.score_relevance(items, {"news": len(items)})
-    big = [
-        i for i in items
-        if (i.relevance or 0) >= (config.ALERT_QUANTA_MIN_RELEVANCE if i.source == "quanta" else config.ALERT_MIN_RELEVANCE)
-    ]
+    run.score_relevance(items, {"news": len(items), "labs": len(items)})
+    big = [i for i in items if alert_worthy(i)]
     if not big:
         log.info("%d big stories, none relevant enough to alert", len(items))
         return

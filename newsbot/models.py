@@ -25,7 +25,7 @@ class Item:
     authors: list[str] = field(default_factory=list)
     categories: list[str] = field(default_factory=list)
     published: datetime | None = None
-    group: str = "news"          # arxiv_math | arxiv_ai | news  (for pre-filtering)
+    group: str = "news"          # arxiv_math | arxiv_ai | news | labs | hf  (for pre-filtering)
     # Links that can count as the primary source (paper, official post). The
     # writer model may only choose from these; it never writes URLs itself.
     primary_candidates: list[str] = field(default_factory=list)
@@ -40,6 +40,9 @@ class Item:
     relevance_why: str = ""
     score: float = 0.0
     flags: list[str] = field(default_factory=list)
+    topics: list[str] = field(default_factory=list)  # "math", "ai" or both; set by source or model
+    big: bool = False            # the pre-filter thinks this is top-tier news
+    math_related: bool = False   # an AI story with a math angle (proofs, Lean, math benchmarks)
 
     def __post_init__(self) -> None:
         if self.source not in self.sources:
@@ -56,6 +59,12 @@ class Item:
     def add_primary(self, url: str) -> None:
         if url and url not in self.primary_candidates:
             self.primary_candidates.append(url)
+
+    def add_topics(self, topics) -> None:
+        for t in ("math", "ai"):
+            if t in topics and t not in self.topics:
+                self.topics.append(t)
+        self.topics.sort(key=("math", "ai").index)
 
     def add_flag(self, text: str) -> None:
         if text not in self.flags:
@@ -83,3 +92,4 @@ class Story:
     hype_risk: str           # low | medium | high
     flags: list[str]
     written_by: str          # the model id, or "rules" when no model was used
+    headline: str = ""       # about 10 plain words saying what the thing is

@@ -1,22 +1,42 @@
 """Offline tests: no network, no API key. Run with `pytest -q`."""
-from datetime import date, datetime
+import json
+import time
+from datetime import date, datetime, timedelta, timezone
 from types import SimpleNamespace
 from zoneinfo import ZoneInfo
 
 import pytest
 
-import json
-
-from newsbot import config, enrich, flags, llm, main, publish, rank
+from newsbot import config, enrich, flags, llm, main, publish, rank, sources
 from newsbot.tex import tidy
 from newsbot.models import Item, arxiv_ids_in
 from newsbot.state import State
 
 
+@pytest.fixture(autouse=True)
+def no_network(monkeypatch):
+    """Every fetch fails unless a test provides the data, so tests never touch the web."""
+    def blocked(*a, **k):
+        raise RuntimeError("no network in tests")
+    monkeypatch.setattr("newsbot.net.get", blocked)
+    monkeypatch.setattr("newsbot.sources._feed", blocked)
+    monkeypatch.setattr(main, "link_works", lambda url: True)
+
+
+def lab_post(url="https://openai.com/index/voyager", title="Introducing Voyager", relevance=8.0, **kw):
+    it = Item(id=f"lab:{url}", source="lab", title=title, url=url, group="labs", topics=["ai"],
+              signals={"lab": "OpenAI"}, authors=["OpenAI"], **kw)
+    it.add_primary(url)
+    it.relevance = relevance
+    return it
+
+
 def paper(aid="2612.00001", cats=("math.NT",), title="On primes in short intervals", authors=("A. Author", "B. Author")):
+    is_math = any(c.startswith("math.") for c in cats)
     it = Item(id=f"arxiv:{aid}", source="arxiv", title=title, url=f"https://arxiv.org/abs/{aid}",
               summary="We prove a new bound.", authors=list(authors), categories=list(cats),
-              group="arxiv_math", arxiv_ids=[aid])
+              group="arxiv_math" if is_math else "arxiv_ai", arxiv_ids=[aid],
+              topics=(["math"] if is_math else []) + (["ai"] if any(c.startswith("cs.") for c in cats) else []))
     it.add_primary(it.url)
     return it
 
@@ -96,6 +116,132 @@ def test_math_gm_is_excluded_from_arxiv(monkeypatch):
     assert [i.id for i in sources.fetch_arxiv()] == ["arxiv:2612.00002"]
 
 
+# --- AI sources ------------------------------------------------------------------
+
+NOW = datetime.now(timezone.utc)
+
+
+def _page_response(text):
+    return SimpleNamespace(text=text, json=lambda: json.loads(text))
+
+
+def test_lab_rss_keeps_new_posts_and_skips_customer_stories(monkeypatch):
+    def entry(url, title, hours_ago, tags=()):
+        return SimpleNamespace(link=url, title=title, get=lambda k, d=None: {
+            "summary": "<p>About it.</p>", "tags": [SimpleNamespace(term=t) for t in tags],
+            "published_parsed": time.gmtime((NOW - timedelta(hours=hours_ago)).timestamp())}.get(k, d))
+    feed = SimpleNamespace(entries=[
+        entry("https://openai.com/index/voyager", "Introducing Voyager", 5, ["Release"]),
+        entry("https://openai.com/business/customer-stories/acme", "Acme uses GPT", 5),
+        entry("https://openai.com/index/old", "Old post", 24 * 5),
+    ])
+    monkeypatch.setattr("newsbot.sources._feed", lambda url: feed)
+    items = sources.fetch_lab("OpenAI", 36)
+    assert [i.title for i in items] == ["Introducing Voyager"]
+    it = items[0]
+    assert it.topics == ["ai"] and it.group == "labs" and it.primary_candidates == [it.url]
+    assert it.signals["lab"] == "OpenAI" and it.categories == ["Release"]
+
+
+def test_anthropic_sitemap_and_meta_blog_page(monkeypatch):
+    today = NOW.strftime("%Y-%m-%d")
+    lastmod = (NOW - timedelta(hours=2)).isoformat().replace("+00:00", "Z")
+    pages = {
+        "https://www.anthropic.com/sitemap.xml":
+            f"<url><loc>https://www.anthropic.com/news/new-model</loc><lastmod>{lastmod}</lastmod></url>"
+            "<url><loc>https://www.anthropic.com/news/old</loc><lastmod>2025-01-01T00:00:00Z</lastmod></url>"
+            f"<url><loc>https://www.anthropic.com/careers</loc><lastmod>{lastmod}</lastmod></url>",
+        "https://www.anthropic.com/news/new-model":
+            '<meta property="og:title" content="Introducing Claude &amp; friends">'
+            f'<meta property="article:published_time" content="{today}T00:00:00.000Z">',
+        "https://ai.meta.com/blog/":
+            '<a href="https://ai.meta.com/blog/new-thing/">x</a><a href="https://ai.meta.com/blog/old-thing/">y</a>',
+        "https://ai.meta.com/blog/new-thing/":
+            f'<meta property="og:title" content="New thing"> {NOW.strftime("%B")} {NOW.day}, {NOW.year}',
+        "https://ai.meta.com/blog/old-thing/": '<meta property="og:title" content="Old thing"> March 1, 2026',
+    }
+    monkeypatch.setattr("newsbot.net.get", lambda url, **k: _page_response(pages[url]))
+    [post] = sources.fetch_lab("Anthropic", 36)
+    assert post.title == "Introducing Claude & friends"
+    assert post.published.isoformat().startswith(lastmod[:16])   # the sitemap's time, not midnight
+    assert [i.title for i in sources.fetch_lab("Meta AI", 36)] == ["New thing"]
+
+
+def test_hugging_face_keeps_well_upvoted_recent_papers(monkeypatch):
+    when = NOW.isoformat().replace("+00:00", "Z")
+    data = [
+        {"title": "Agents prove $\\mathbb{R}$ lemmas", "paper": {"id": "2612.11111", "upvotes": 80,
+         "submittedOnDailyAt": when, "summary": "We formalize.", "authors": [{"name": "A"}]}},
+        {"title": "Small tweak", "paper": {"id": "2612.22222", "upvotes": 3, "submittedOnDailyAt": when}},
+        {"title": "Old", "paper": {"id": "2612.33333", "upvotes": 90, "submittedOnDailyAt": "2025-01-01T00:00:00Z"}},
+    ]
+    monkeypatch.setattr("newsbot.net.get", lambda url, **k: _page_response(json.dumps(data)))
+    [it] = sources.fetch_hf(36, 20)
+    assert it.title == "Agents prove ℝ lemmas" and it.topics == ["ai"]
+    assert it.primary_candidates == ["https://arxiv.org/abs/2612.11111"] and it.signals["upvotes"] == 80
+
+
+def test_hn_post_about_a_lab_announcement_merges_into_the_lab_post():
+    lab = lab_post()
+    h = hn(url="https://openai.com/index/voyager/", points=900)
+    h.add_topics(["ai"])
+    [m] = rank.merge([h, lab])
+    assert m.source == "lab" and m.signals["points"] == 900 and "HN discussion" in m.links
+
+
+def test_ai_news_must_be_big_and_math_angle_ranks_higher():
+    small, big = lab_post("https://x.ai/a", relevance=6), lab_post("https://x.ai/b", relevance=8)
+    assert not rank.big_enough(small) and rank.big_enough(big)
+    assert rank.finalists([small, big]) == [big]
+    plain, mathy = lab_post("https://x.ai/c"), lab_post("https://x.ai/d", math_related=True)
+    assert rank.score(mathy) > rank.score(plain)
+    weak_math = paper("2612.55555", cats=("math.PR",))
+    weak_math.relevance = 3
+    assert rank.big_enough(weak_math)   # math keeps its own ranking
+
+
+def test_top5_has_two_math_and_two_ai_when_they_exist():
+    s = lambda name, *t: SimpleNamespace(name=name, item=SimpleNamespace(topics=list(t)))  # noqa: E731
+    ranked = [s("m1", "math"), s("m2", "math"), s("m3", "math"), s("m4", "math"), s("m5", "math"),
+              s("a1", "ai"), s("a2", "ai")]
+    assert [x.name for x in rank.choose_mix(ranked, 5, 2)] == ["m1", "m2", "m3", "a1", "a2"]
+    one_ai = ranked[:5] + [s("a1", "ai")]
+    assert [x.name for x in rank.choose_mix(one_ai, 5, 2)] == ["m1", "m2", "m3", "m4", "a1"]
+    both = [s("b", "math", "ai"), s("m1", "math"), s("m2", "math"), s("m3", "math"), s("a1", "ai")]
+    assert [x.name for x in rank.choose_mix(both, 5, 2)] == ["b", "m1", "m2", "m3", "a1"]
+
+
+def test_prefilter_tags_news_and_keeps_source_tags(monkeypatch):
+    news, p = hn("3", title="New AI model tops a math benchmark"), paper("2612.66666")
+    monkeypatch.setattr(llm, "_json_call", lambda *a, **k: {"picks": [
+        {"ref": 1, "score": 9, "topics": ["ai"], "big": True, "math_related": True, "why": "x"},
+        {"ref": 2, "score": 6, "topics": ["ai"], "big": False, "math_related": False, "why": "x"}]})
+    llm.prefilter([news, p], "news", keep=5)
+    assert news.topics == ["ai"] and news.big and news.math_related
+    assert p.topics == ["math"]   # arXiv category decides, not the model
+
+
+def test_card_badges():
+    it = lab_post(math_related=True, big=True)
+    s = llm.write_without_model([it], 1)[0]
+    s.hype_risk, s.flags = "high", ["Benchmark numbers are self-reported by the authors"]
+    assert publish.badges(s) == ["big", "math related", "unverified"]
+    m = llm.write_without_model([paper()], 1)[0]
+    m.flags = ["Preprint: not peer reviewed yet"]
+    assert publish.badges(m) == []   # a preprint alone isn't "unverified"
+    j = publish.story_json(s)
+    assert j["topics"] == ["ai"] and j["headline"] == "Introducing Voyager" and j["sources"] == ["OpenAI"]
+
+
+def test_lab_alert_needs_the_big_flag():
+    assert main.alert_worthy(lab_post(relevance=9, big=True))
+    assert not main.alert_worthy(lab_post(relevance=9, big=False))
+    news = hn(points=400)
+    news.add_topics(["ai"])
+    news.relevance = 8
+    assert main.alert_worthy(news)
+
+
 # --- red flags -----------------------------------------------------------------
 
 def test_famous_problem_by_single_author_is_flagged():
@@ -128,7 +274,8 @@ def test_writer_output_is_validated(monkeypatch):
     fake = {"stories": [
         {"ref": 7, "primary_link": 1, "one_liner": "x", "why_it_matters": "x", "hook": "x",
          "crazy_part": "x", "verification": "preprint", "hype_risk": "low", "concerns": []},  # bad ref
-        {"ref": 1, "primary_link": 99, "one_liner": "Two authors post a bound.", "why_it_matters": "W",
+        {"ref": 1, "primary_link": 99, "headline": "Two authors claim a new bound on primes",
+         "one_liner": "Two authors post a bound.", "why_it_matters": "W",
          "hook": "The final boss of number theory?", "crazy_part": "C", "verification": "preprint",
          "hype_risk": "medium", "concerns": ["Abstract is vague", "Preprint, not peer reviewed"]},
         {"ref": 1, "primary_link": 1, "one_liner": "dup", "why_it_matters": "x", "hook": "x",
@@ -142,6 +289,8 @@ def test_writer_output_is_validated(monkeypatch):
     assert stories[0].primary_url == "https://arxiv.org/abs/2612.22222"  # bad index -> first allowed link
     assert stories[0].flags == ["Preprint: not peer reviewed yet", "Abstract is vague"]
     assert stories[1].primary_url == "https://example.com/news"  # only link it had
+    assert stories[0].headline == "Two authors claim a new bound on primes"
+    assert stories[1].headline == "Big math news"   # no headline given -> the title
 
 
 def test_writer_failure_falls_back_to_rules(monkeypatch):

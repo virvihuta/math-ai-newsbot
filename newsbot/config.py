@@ -8,6 +8,11 @@ DIGEST_STORIES = 5
 # GitHub's late or skipped cron starts). The digest runs on the first try at or
 # after this local hour, and only once per day.
 DIGEST_EARLIEST_HOUR = 6
+# Every story is tagged Math, AI or both. The top 5 has at least this many of each
+# when enough good ones exist. The writer ranks WRITER_PICKS stories and the code
+# picks the final 5 from them with this mix.
+DIGEST_MIN_PER_TOPIC = 2
+WRITER_PICKS = 8
 
 # --- Breaking-news alerts ---------------------------------------------------
 MAX_ALERTS_PER_DAY = 2
@@ -16,6 +21,7 @@ ALERT_HN_MIN_POINTS = 250      # a story must be this big on Hacker News...
 ALERT_HN_MIN_VELOCITY = 60     # ...or climbing this fast (points per hour)
 ALERT_MIN_RELEVANCE = 8        # Haiku relevance score (1-10) needed to alert
 ALERT_QUANTA_MIN_RELEVANCE = 9 # Quanta posts alert only if they're exceptional
+ALERT_LAB_WINDOW_HOURS = 3     # lab posts this new can alert, if the model marks them "big"
 
 # --- Models -----------------------------------------------------------------
 PREFILTER_MODEL = "claude-haiku-5-5"   # cheap: reads ~1,000 titles a day
@@ -50,6 +56,31 @@ AREA_NAMES = {
     "cs.AI": "AI", "cs.LG": "machine learning",
 }
 
+# --- AI ------------------------------------------------------------------------
+# AI stories must be big: the pre-filter scores them, and AI-only stories below this
+# score never reach the digest (math stories keep the math ranking above).
+AI_MIN_RELEVANCE = 7
+AI_MATH_BONUS = 2.0            # extra score for AI stories with a math angle (Lean, math benchmarks...)
+
+# Lab blogs. Three have RSS; Anthropic is read from its sitemap and Meta from its blog
+# page (neither has a feed), so those two can break if the sites change.
+LABS = {
+    "Anthropic": {"sitemap": "https://www.anthropic.com/sitemap.xml", "path": "/news/"},
+    "OpenAI": {"rss": "https://openai.com/news/rss.xml", "skip": r"/business/|customer-stories"},
+    "Google DeepMind": {"rss": "https://deepmind.google/blog/rss.xml"},
+    "Meta AI": {"listing": "https://ai.meta.com/blog/",
+                "link": r'href="(https://ai\.meta\.com/blog/[a-z0-9-]+/)"', "max_pages": 6,
+                "alerts": False},   # 7 page loads per check: digest only
+    "Mistral": {"rss": "https://mistral.ai/rss.xml"},
+}
+LAB_WINDOW_HOURS = 36
+LAB_MAX_PAGES = 10             # pages read per lab per run, when there's no feed
+
+# Hugging Face Daily Papers: the AI papers people upvote. Only well-upvoted ones count.
+HF_PAPERS_API = "https://huggingface.co/api/daily_papers?limit=100"
+HF_MIN_UPVOTES = 20
+HF_WINDOW_HOURS = 36
+
 # --- Hacker News (via the free Algolia API) ----------------------------------
 HN_DIGEST_MIN_POINTS = 40
 HN_DIGEST_WINDOW_HOURS = 26
@@ -64,8 +95,8 @@ QUANTA_OTHER_WEIGHT = 0.8
 REDDIT_FEED = "https://www.reddit.com/r/math/top/.rss?t=day"
 
 # --- Ranking ------------------------------------------------------------------
-PREFILTER_KEEP = {"arxiv_math": 25, "arxiv_ai": 15, "news": 20}
-FINALISTS = {"arxiv_math": 10, "arxiv_ai": 6, "news": 12}
+PREFILTER_KEEP = {"arxiv_math": 25, "arxiv_ai": 15, "news": 20, "labs": 12, "hf": 10}
+FINALISTS = {"arxiv_math": 10, "arxiv_ai": 5, "news": 12, "labs": 6, "hf": 4}
 
 # --- Housekeeping -----------------------------------------------------------
 STATE_PATH = "state/state.json"

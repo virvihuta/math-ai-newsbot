@@ -1,10 +1,13 @@
 # Math & AI newsbot
 
-Finds new math results and AI news every day and shows them on a small website you can add to
-your phone's home screen: a digest of the 5 best stories at about 06:15 (Rome time), plus at most
-2 breaking-news alerts a day.
+Finds new math results and big AI news every day and shows them on a small website you can add
+to your phone's home screen: a digest of the 5 best stories at about 06:15 (Rome time), with at
+least 2 math and 2 AI stories when there are enough good ones, plus at most 2 breaking-news
+alerts a day.
 
-Each story comes with:
+Each story is a compact card: a **Math** or **AI** tag (or both), a plain headline of about 10
+words that says what the thing is, and a badge when it applies: **big**, **math related** (AI
+news with a math angle) or **unverified**. Tap a card to open it:
 
 - **one line** on what happened
 - the **primary source** (the paper or the official post, not the coverage)
@@ -13,7 +16,9 @@ Each story comes with:
 - **red flags**: preprint, self-reported benchmarks, a famous problem claimed by one author, hype wording, no primary source found, a link that didn't load
 - a **Copy hook** button
 
-The page shows alerts at the top, then today's top 5, then past days.
+The page shows alerts at the top as red cards, then today's top 5, then past days (closed until
+you tap them). The **All / Math / AI** buttons at the top filter every section, and the page
+remembers your choice.
 
 Runs free on GitHub Actions and GitHub Pages. The only cost is the Anthropic API, about $2.50 a month.
 
@@ -21,23 +26,32 @@ Runs free on GitHub Actions and GitHub Pages. The only cost is the Anthropic API
 
 ```
 arXiv (all math except math.GM, cs.AI, cs.LG) ─┐
-Quanta Magazine ───────────────────────────────┼─► skip already-sent ─► merge duplicates
-Hacker News (Algolia API) ─────────────────────┤      (an HN post about today's arXiv paper becomes one story)
-r/math (best effort, usually blocked) ─────────┘
+Quanta Magazine ───────────────────────────────┤
+Hacker News (Algolia API) ─────────────────────┤
+r/math (best effort, usually blocked) ─────────┼─► skip already-sent ─► merge duplicates
+AI lab blogs: Anthropic, OpenAI, Google        │      (an HN post about a paper or a lab post
+  DeepMind, Meta AI, Mistral ──────────────────┤       becomes one story)
+Hugging Face Daily Papers (20+ upvotes) ───────┘
         │
         ▼
-Claude Haiku 5.5 reads ~1,000 titles and scores the promising ones (1-10)
+Claude Haiku 5.5 reads ~2,000 titles, scores the promising ones (1-10) and tags each
+Math or AI, "big", and "math related" (AI with a math angle: proofs, Lean, math benchmarks)
         │
         ▼
 code ranks: score × area weight (analysis, number theory, combinatorics, logic,
-linear algebra get ×1.25-1.3) + Hacker News points + Quanta coverage + number of sources
+linear algebra get ×1.25-1.3) + Hacker News points + Hugging Face upvotes + Quanta coverage
++ number of sources + a bonus for math-related AI. AI-only stories under 7/10 are dropped,
+so small product updates and minor papers never reach the digest.
         │
         ▼
 find the primary source behind news links ─► rule-based red flags
         │
         ▼
-Claude Sonnet 5.5 picks the top 5 and writes them up
+Claude Sonnet 5.5 ranks up to 8 and writes each one up, with a ~10-word headline
 (it refers to stories and links by number only, so it can't invent a URL)
+        │
+        ▼
+code keeps the best 5, with at least 2 Math and 2 AI when the ranking has them
         │
         ▼
 check every primary link loads
@@ -50,8 +64,11 @@ If the model is unavailable (no key, API down, credit ran out), the bot still sa
 version built from the source text and the rules, and the page says so above the stories.
 
 **Alerts** run every 30 minutes but cost nothing on most runs. Only a story with 250+ points on
-Hacker News (or climbing 60+ points an hour), or a new Quanta article, gets scored by the model,
-and it must score 8+/10 (Quanta: 9+). No alerts from 23:00 to 07:00; the digest catches those.
+Hacker News (or climbing 60+ points an hour), a new Quanta article, or a lab blog post from the
+last 3 hours gets scored by the model. It must score 8+/10 (Quanta: 9+), and a lab post must
+also be marked "big" (a major model release or result). Meta AI is digest-only, because reading
+its blog takes several page loads. Same cap and quiet hours: at most 2 a day, none from 23:00
+to 07:00; the digest catches those.
 
 ## Setup (about 10 minutes)
 
@@ -140,5 +157,7 @@ log, and the site shows each digest's cost under its heading.
   needs an outside scheduler, which would mean another account.
 - **r/math** answers with 404 or 429 to automated readers right now. The bot tries every
   morning and skips it quietly.
-- Coming next: lab blogs (Anthropic, OpenAI, Google DeepMind), then Mastodon and Bluesky
-  accounts as the free stand-in for X.
+- **Anthropic and Meta AI have no feed.** The bot reads Anthropic's sitemap and Meta's blog
+  page instead, so a redesign of either site can break them; the run then lists them as
+  unavailable and carries on. Anthropic and Meta only give a post's date, not its time.
+- Coming next: Mastodon and Bluesky accounts as the free stand-in for X.

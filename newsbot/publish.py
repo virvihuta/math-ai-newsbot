@@ -16,6 +16,26 @@ from . import config
 from .models import VERIFICATION_LABELS, Story
 
 
+SOURCE_NAMES = {"arxiv": "arXiv", "hn": "Hacker News", "quanta": "Quanta", "reddit": "r/math",
+                "hf": "Hugging Face"}
+# Rule flags serious enough to mark a story "unverified" on its card.
+SERIOUS_FLAGS = ("famous open problem", "No primary source", "self-reported", "did not load",
+                 "Linked to coverage", "math.GM")
+
+
+def badges(s: Story) -> list[str]:
+    it = s.item
+    out = []
+    if it.big or (it.signals.get("points") or 0) >= config.ALERT_HN_MIN_POINTS:
+        out.append("big")
+    if "ai" in it.topics and "math" not in it.topics and it.math_related:
+        out.append("math related")
+    if (s.hype_risk == "high" or s.verification in ("news_coverage_only", "community_discussion")
+            or any(k.lower() in f.lower() for f in s.flags for k in SERIOUS_FLAGS)):
+        out.append("unverified")
+    return out
+
+
 def story_json(s: Story) -> dict:
     it = s.item
     other = [it.url] if it.url != s.primary_url else []
@@ -24,6 +44,9 @@ def story_json(s: Story) -> dict:
     areas = list(dict.fromkeys(config.AREA_NAMES[c] for c in it.categories if c in config.AREA_NAMES))
     return {
         "id": it.id,
+        "headline": s.headline or it.title,
+        "topics": it.topics,
+        "badges": badges(s),
         "title": it.title,
         "one_liner": s.one_liner,
         "why_it_matters": s.why_it_matters,
@@ -35,7 +58,7 @@ def story_json(s: Story) -> dict:
         "verification_label": VERIFICATION_LABELS.get(s.verification, s.verification),
         "hype_risk": s.hype_risk,
         "links": links,
-        "sources": it.sources,
+        "sources": [it.signals.get("lab", "Lab") if x == "lab" else SOURCE_NAMES.get(x, x) for x in it.sources],
         "areas": areas,
         "authors": it.authors[:6],
         "score": round(it.score, 2),
