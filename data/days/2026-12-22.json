@@ -570,6 +570,219 @@
      "written_by": "claude-sonnet-5-5"
     }
    ]
+  },
+  {
+   "at": "2026-12-22T14:54:22+01:00",
+   "meta": {
+    "scanned": {
+     "arXiv": 1990,
+     "Quanta": 2,
+     "Hacker News": 68,
+     "Hugging Face": 8,
+     "Anthropic": 5,
+     "OpenAI": 3,
+     "Google DeepMind": 0,
+     "Meta AI": 0,
+     "Mistral": 0
+    },
+    "unavailable": [],
+    "model_problem": "",
+    "cost_usd": 0.0583
+   },
+   "stories": [
+    {
+     "id": "arxiv:2612.32641",
+     "headline": "New proof claims generalized Payne–Pólya–Weinberger conjecture on Dirichlet eigenvalues in dimensions 2 to 10",
+     "topics": [
+      "math"
+     ],
+     "badges": [],
+     "title": "Proof of the Generalized Payne–Pólya–Weinberger Conjecture",
+     "one_liner": "Daguang Chen and Chengxi Yang post a preprint claiming a proof of the generalized Payne–Pólya–Weinberger conjecture, including the original 1956 case for a plane membrane.",
+     "why_it_matters": "The claimed bound on the ratio of Dirichlet eigenvalues is sharp, with equality only for balls up to a null-capacity set, and uses Bessel zeros. If it holds, it settles a conjecture from 1956.",
+     "primary": {
+      "url": "https://arxiv.org/abs/2612.32641",
+      "is_paper": true
+     },
+     "hook": "The final boss of eigenvalue inequalities?",
+     "crazy_part": "The claimed bound for 2D membranes is 2 times j_{1,1}^2 over j_{0,1}^2, which comes from Bessel function zeros, and equality holds only for a disk (up to a set of zero capacity).",
+     "flags": [
+      "Preprint: not peer reviewed yet",
+      "Famous 1956 conjecture claimed by authors not otherwise known from this text; wait for expert checks"
+     ],
+     "verification": "preprint",
+     "verification_label": "Preprint (not peer reviewed)",
+     "hype_risk": "medium",
+     "links": [],
+     "sources": [
+      "arXiv"
+     ],
+     "areas": [
+      "spectral theory",
+      "PDE"
+     ],
+     "authors": [
+      "Daguang Chen",
+      "Chengxi Yang"
+     ],
+     "score": 8.75,
+     "written_by": "claude-sonnet-5-5"
+    },
+    {
+     "id": "arxiv:2612.32446",
+     "headline": "Lean 4 formalization of a bound in a short-divisor approach to Goldbach",
+     "topics": [
+      "math",
+      "ai"
+     ],
+     "badges": [
+      "unverified"
+     ],
+     "title": "A machine-checked weighted Möbius bound for the short-divisor Goldbach reduction",
+     "one_liner": "Shuyue Wei reports a Lean 4 formalization of a weighted Möbius sum bound used in a short-divisor reduction toward Goldbach's conjecture.",
+     "why_it_matters": "It shows formal verification applied to analytic number theory. The abstract itself says the prime distribution estimate the reduction needs remains open, so it is not a Goldbach proof.",
+     "primary": {
+      "url": "https://arxiv.org/abs/2612.32446",
+      "is_paper": true
+     },
+     "hook": "Can Lean check a Goldbach reduction?",
+     "crazy_part": "For the full range, the Lean proof uses a port of an external Lean proof of the Riemann hypothesis, yet the key prime distribution estimate is still open.",
+     "flags": [
+      "Preprint: not peer reviewed yet",
+      "Claims progress on a famous open problem by a single author: wait for expert reaction",
+      "Title and topic invite Goldbach overclaiming; it only proves one inequality in a reduction",
+      "The dependence on an external Lean proof of the Riemann hypothesis needs checking before posting"
+     ],
+     "verification": "preprint",
+     "verification_label": "Preprint (not peer reviewed)",
+     "hype_risk": "high",
+     "links": [],
+     "sources": [
+      "arXiv"
+     ],
+     "areas": [
+      "number theory"
+     ],
+     "authors": [
+      "Shuyue Wei"
+     ],
+     "score": 8.5,
+     "written_by": "claude-sonnet-5-5"
+    },
+    {
+     "id": "arxiv:2612.35306",
+     "headline": "Preprint claims maximum two-distance set in 23 dimensions has 277 points",
+     "topics": [
+      "math"
+     ],
+     "badges": [],
+     "title": "The maximum size of a two-distance set in dimension 23",
+     "one_liner": "Chin-Yen Lee and Wei-Hsuan Yu claim every two-distance set in 23-dimensional Euclidean space has at most 277 points, matching a known construction.",
+     "why_it_matters": "It would settle an exact extremal value in discrete geometry using an arithmetic obstruction plus the Larman–Rogers–Seidel theorem. Combined with a theorem of Yi, it gives 278 for isosceles sets.",
+     "primary": {
+      "url": "https://arxiv.org/abs/2612.35306",
+      "is_paper": true
+     },
+     "hook": "How many points fit with only two distances in 23 dimensions?",
+     "crazy_part": "The upper bound of 277 is claimed to match a construction by Ge, Koolen and Munemasa, and the proof rests on an arithmetic obstruction on integral squared distances.",
+     "flags": [
+      "Preprint: not peer reviewed yet"
+     ],
+     "verification": "preprint",
+     "verification_label": "Preprint (not peer reviewed)",
+     "hype_risk": "low",
+     "links": [],
+     "sources": [
+      "arXiv"
+     ],
+     "areas": [
+      "combinatorics"
+     ],
+     "authors": [
+      "Chin-Yen Lee",
+      "Wei-Hsuan Yu"
+     ],
+     "score": 5.2,
+     "written_by": "claude-sonnet-5-5"
+    },
+    {
+     "id": "arxiv:2612.34727",
+     "headline": "Preprint proves over 29 percent of primes are non-Wolstenholme",
+     "topics": [
+      "math"
+     ],
+     "badges": [],
+     "title": "More than one quarter of primes are non-Wolstenholme",
+     "one_liner": "Vitaliy Ogarko reports that the lower natural density of non-Wolstenholme primes exceeds 0.29463231207, using Bachmann's determinant.",
+     "why_it_matters": "Wolstenholme primes are famously rare, and this gives a concrete positive-density statement for the opposite side. It is a clean number theory result with explicit constants.",
+     "primary": {
+      "url": "https://arxiv.org/abs/2612.34727",
+      "is_paper": true
+     },
+     "hook": "Are Wolstenholme primes rare, or the rule?",
+     "crazy_part": "The claim is that more than a quarter of all primes fail the Wolstenholme condition on Bernoulli numbers, with the optimum located to within 2.2 times 10 to the minus 10.",
+     "flags": [
+      "Preprint: not peer reviewed yet"
+     ],
+     "verification": "preprint",
+     "verification_label": "Preprint (not peer reviewed)",
+     "hype_risk": "low",
+     "links": [],
+     "sources": [
+      "arXiv"
+     ],
+     "areas": [
+      "number theory"
+     ],
+     "authors": [
+      "Vitaliy Ogarko"
+     ],
+     "score": 6.5,
+     "written_by": "claude-sonnet-5-5"
+    },
+    {
+     "id": "lab:openai.com/index/gpt-ada-physics",
+     "headline": "OpenAI says GPT-Ada helped physicists in two preprints on cosmology and Standard Model simulation",
+     "topics": [
+      "ai"
+     ],
+     "badges": [
+      "big",
+      "math related"
+     ],
+     "title": "GPT-Ada helps physicists make progress on decades-old problems",
+     "one_liner": "OpenAI reports two preprints in which physicists describe using GPT-Ada to model an accelerating universe and move toward real-time Standard Model simulation.",
+     "why_it_matters": "It is an AI-for-science claim with a math-heavy flavor. The size of GPT-Ada's contribution is not stated in the text.",
+     "primary": {
+      "url": "https://openai.com/index/gpt-ada-physics",
+      "is_paper": true
+     },
+     "hook": "Did an AI just help crack decades-old physics problems?",
+     "crazy_part": "According to OpenAI, the physicists say GPT-Ada helped them model an accelerating universe and approach real-time Standard Model simulation.",
+     "flags": [
+      "Description comes from OpenAI's own post; the real extent of the AI's role is unclear"
+     ],
+     "verification": "company_claim",
+     "verification_label": "Company or lab claim",
+     "hype_risk": "medium",
+     "links": [
+      {
+       "label": "HN discussion",
+       "url": "https://openai.com/index/gpt-ada-physics/"
+      }
+     ],
+     "sources": [
+      "OpenAI",
+      "Hacker News"
+     ],
+     "areas": [],
+     "authors": [
+      "OpenAI"
+     ],
+     "score": 13.5,
+     "written_by": "claude-sonnet-5-5"
+    }
+   ]
   }
  ],
  "alerts": []
