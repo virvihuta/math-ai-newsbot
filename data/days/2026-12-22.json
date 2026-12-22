@@ -175,6 +175,191 @@
      "written_by": "rules"
     }
    ]
+  },
+  {
+   "at": "2026-12-22T14:23:20+01:00",
+   "meta": {
+    "scanned": {
+     "arXiv": 1990,
+     "Quanta": 2,
+     "Hacker News": 67
+    },
+    "unavailable": [],
+    "model_problem": "",
+    "cost_usd": 0.0487
+   },
+   "stories": [
+    {
+     "id": "arxiv:2612.33393",
+     "title": "Distinct partial sums of a random ordering of a finite abelian group: a proof of Lev's conjecture",
+     "one_liner": "Andrei Brasoveanu posts a proof of Lev's conjecture on distinct partial sums of a random ordering of a finite abelian group, with a Lean 4 verification claim.",
+     "why_it_matters": "It combines additive combinatorics, character sums and a Cauchy-integral bound, and claims full formal verification in Lean with Mathlib. That makes it a rare case where the proof checking is part of the result.",
+     "primary": {
+      "url": "https://arxiv.org/abs/2612.33393",
+      "is_paper": true
+     },
+     "hook": "Shuffle a group at random. How many distinct partial sums do you get?",
+     "crazy_part": "The paper shows the expected number of distinct partial sums is (1-1/e)n plus an O(log n) error, for every finite abelian group of order n. The author says all theorems, lemmas and remarks are formally verified in Lean 4 with Mathlib.",
+     "flags": [
+      "Preprint: not peer reviewed yet",
+      "Preprint, not peer reviewed",
+      "The Lean verification claim comes from the abstract and should be checked in the repository",
+      "Single author"
+     ],
+     "verification": "preprint",
+     "verification_label": "Preprint (not peer reviewed)",
+     "hype_risk": "medium",
+     "links": [],
+     "sources": [
+      "arxiv"
+     ],
+     "areas": [
+      "combinatorics"
+     ],
+     "authors": [
+      "Andrei Brasoveanu"
+     ],
+     "score": 9.1,
+     "written_by": "claude-sonnet-5-5"
+    },
+    {
+     "id": "arxiv:2612.32282",
+     "title": "A Short Certified Proof of Kalai's $3^d$ Conjecture in Dimension Five",
+     "one_liner": "De Loera and coauthors present a short proof that centrally symmetric 5-dimensional polytopes have at least 243 faces, and describe formalizing it in Lean with AI agents.",
+     "why_it_matters": "This is the dimension-five case of Kalai's 3^d conjecture, with a Lean formalization built with AI agents. It shows what AI-assisted verification looks like on a geometry problem.",
+     "primary": {
+      "url": "https://arxiv.org/abs/2612.32282",
+      "is_paper": true
+     },
+     "hook": "Why is 243 the magic number for 5-dimensional polytopes?",
+     "crazy_part": "The minimum of 243 faces is achieved precisely by Hanner polytopes. The team also describes formalizing the proof in Lean with the help of AI agents.",
+     "flags": [
+      "Preprint: not peer reviewed yet",
+      "Preprint, not peer reviewed",
+      "Only dimension five, not the full conjecture",
+      "The extent of the AI's role is not specified in the text"
+     ],
+     "verification": "preprint",
+     "verification_label": "Preprint (not peer reviewed)",
+     "hype_risk": "low",
+     "links": [],
+     "sources": [
+      "arxiv"
+     ],
+     "areas": [
+      "combinatorics"
+     ],
+     "authors": [
+      "Jes\\'us A. De Loera",
+      "Ethan Fang",
+      "Shengtao Guo",
+      "Junwei Lu",
+      "Santiago Morales",
+      "Yuan Yao"
+     ],
+     "score": 7.8,
+     "written_by": "claude-sonnet-5-5"
+    },
+    {
+     "id": "arxiv:2612.33339",
+     "title": "A proof of the Bollob\\'as--Leader conjecture on subsequence sums",
+     "one_liner": "Peng, Wang and Zeng claim a full proof of the Bollobás–Leader conjecture on minimum subsequence sums of zero-sum-free sequences over C_n ⊕ C_n.",
+     "why_it_matters": "This is a 1999 conjecture in zero-sum theory, at the border of combinatorics and number theory. The paper also claims a more general bound for C_a ⊕ C_b.",
+     "primary": {
+      "url": "https://arxiv.org/abs/2612.33339",
+      "is_paper": true
+     },
+     "hook": "What is the fewest subsequence sums a zero-sum-free sequence can have?",
+     "crazy_part": "The conjecture says that for length n+k over C_n ⊕ C_n, the minimum is (k+2)n-1. The authors claim to prove it in full and extend it to C_a ⊕ C_b with a | b.",
+     "flags": [
+      "Preprint: not peer reviewed yet",
+      "Preprint, not peer reviewed",
+      "Needs expert checking before calling it settled"
+     ],
+     "verification": "preprint",
+     "verification_label": "Preprint (not peer reviewed)",
+     "hype_risk": "medium",
+     "links": [],
+     "sources": [
+      "arxiv"
+     ],
+     "areas": [
+      "combinatorics",
+      "number theory"
+     ],
+     "authors": [
+      "Jiangtao Peng",
+      "Guoqing Wang",
+      "Xiangneng Zeng"
+     ],
+     "score": 9.1,
+     "written_by": "claude-sonnet-5-5"
+    },
+    {
+     "id": "arxiv:2612.35052",
+     "title": "The maximum size of a Sidon set in $\\mathbb F_2^{11}$",
+     "one_liner": "Vladislav Grauman reports that the maximum size of a Sidon set in F_2^11 is 48, improving the previous upper bound of 58.",
+     "why_it_matters": "It is a concrete extremal result that mixes Walsh coefficients, linear programming certificates and exhaustive search. It is equivalent to the nonexistence of a binary linear [48,37,5] code.",
+     "primary": {
+      "url": "https://arxiv.org/abs/2612.35052",
+      "is_paper": true
+     },
+     "hook": "What is the largest Sidon set in F_2^11?",
+     "crazy_part": "The claimed answer is 48, down from a previous upper bound of 58. The paper says this is equivalent to there being no binary linear [48,37,5] code, and it also gives bounds for APN maps and for F_2^12.",
+     "flags": [
+      "Preprint: not peer reviewed yet",
+      "Preprint, not peer reviewed",
+      "Relies on computer searches, which need independent verification"
+     ],
+     "verification": "preprint",
+     "verification_label": "Preprint (not peer reviewed)",
+     "hype_risk": "medium",
+     "links": [],
+     "sources": [
+      "arxiv"
+     ],
+     "areas": [
+      "combinatorics"
+     ],
+     "authors": [
+      "Vladislav Grauman"
+     ],
+     "score": 6.5,
+     "written_by": "claude-sonnet-5-5"
+    },
+    {
+     "id": "arxiv:2612.31629",
+     "title": "A proof of Shub's growth rate conjecture on the two-sphere",
+     "one_liner": "Adrian Myszkowski claims a proof of Shub's growth rate conjecture for C^1 self-maps of the two-sphere, using Levine-Tristram signatures and Gilmer's inequality.",
+     "why_it_matters": "It links dynamics to knot theory: fixed-point counts are bounded using knot signatures of intersection links. The method is unusual for this audience.",
+     "primary": {
+      "url": "https://arxiv.org/abs/2612.31629",
+      "is_paper": true
+     },
+     "hook": "How do knot signatures count fixed points on a sphere?",
+     "crazy_part": "For degree D at least 2 in absolute value, the paper claims liminf P_n(f)/D^n is at least 1/8. It does this by counting intersections of iterate graphs in S^2×S^2.",
+     "flags": [
+      "Preprint: not peer reviewed yet",
+      "Preprint, not peer reviewed",
+      "Single author, claim needs expert review"
+     ],
+     "verification": "preprint",
+     "verification_label": "Preprint (not peer reviewed)",
+     "hype_risk": "medium",
+     "links": [],
+     "sources": [
+      "arxiv"
+     ],
+     "areas": [
+      "dynamical systems"
+     ],
+     "authors": [
+      "Adrian Myszkowski"
+     ],
+     "score": 8.0,
+     "written_by": "claude-sonnet-5-5"
+    }
+   ]
   }
  ],
  "alerts": []
