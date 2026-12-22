@@ -208,7 +208,10 @@ def _page(url: str) -> dict:
             "published": published, "date_only": date_only}
 
 
-def _lab_posts(name: str, cfg: dict, since: datetime) -> list[dict]:
+_LONG_AGO = datetime(2000, 1, 1, tzinfo=timezone.utc)
+
+
+def _lab_posts(name: str, cfg: dict, since: datetime, seen: dict[str, str]) -> list[dict]:
     if "rss" in cfg:
         return [{"url": e.link, "title": strip_html(e.title), "summary": strip_html(e.get("summary", ""))[:1500],
                  "published": _parsed_time(e.get("published_parsed")), "date_only": False,
@@ -216,17 +219,36 @@ def _lab_posts(name: str, cfg: dict, since: datetime) -> list[dict]:
                 for e in _feed(cfg["rss"]).entries]
     posts = []
     if "sitemap" in cfg:
+        # Some pages (model launches) carry no date at all, and the sitemap's "last changed"
+        # time also moves when an old page is edited. So the bot remembers when it first saw
+        # each page (`seen`, kept in the state file); a page without a date of its own is new
+        # for the window after it first appeared. The very first run seeds `seen` from the
+        # sitemap times.
         xml = net.get(cfg["sitemap"]).text
+        first_run, now = not seen, datetime.now(timezone.utc)
         recent = []
         for loc, lastmod in re.findall(r"<loc>([^<]+)</loc>\s*(?:<lastmod>([^<]+)</lastmod>)?", xml):
-            modified = _iso(lastmod) if lastmod else None
-            if cfg["path"] in loc and modified and modified >= since:
-                recent.append((modified, loc.strip()))
-        for modified, url in sorted(recent, reverse=True)[:config.LAB_MAX_PAGES]:
+            url, modified = loc.strip(), _iso(lastmod) if lastmod else None
+            if not re.search(cfg["path"], urlparse(url).path):
+                continue
+            if url not in seen:
+                # First run: pages with no sitemap time count as old (they are index pages).
+                seen[url] = ((modified or _LONG_AGO) if first_run else now).isoformat()
+            first_seen = _iso(seen[url])
+            if (modified and modified >= since) or first_seen >= since:
+                recent.append((max(filter(None, [modified, first_seen])), url, modified, first_seen))
+        for _, url, modified, first_seen in sorted(recent, reverse=True)[:config.LAB_MAX_PAGES]:
             page = _page(url)
-            # Anthropic dates posts by day; a new page's sitemap time is the real time.
-            if page["published"] and page["published"].date() == modified.date():
-                page["published"] = modified
+            if page["published"] is None or page["date_only"]:
+                # No date in the page's own tags (a date found in the text can be a citation).
+                page["published"], page["date_only"] = first_seen, False
+            elif page["published"].time() == datetime.min.time():
+                # Dated by day only. A sitemap time within two days is the real publish time;
+                # otherwise judge freshness by the day.
+                if modified and timedelta(0) <= modified - page["published"] <= timedelta(days=2):
+                    page["published"] = modified
+                else:
+                    page["date_only"] = True
             posts.append({"url": url, **page})
     elif "listing" in cfg:
         listing = net.get(cfg["listing"]).text
@@ -236,12 +258,13 @@ def _lab_posts(name: str, cfg: dict, since: datetime) -> list[dict]:
     return posts
 
 
-def fetch_lab(name: str, window_hours: float) -> list[Item]:
-    """New posts from one lab's blog. Lab posts are AI news and their own primary source."""
+def fetch_lab(name: str, window_hours: float, seen: dict[str, str] | None = None) -> list[Item]:
+    """New posts from one lab's blog. Lab posts are AI news and their own primary source.
+    `seen` (url -> first seen, ISO time) is updated in place for sitemap-based labs."""
     cfg = config.LABS[name]
     since = datetime.now(timezone.utc) - timedelta(hours=window_hours)
     items = []
-    for post in _lab_posts(name, cfg, since):
+    for post in _lab_posts(name, cfg, since, {} if seen is None else seen):
         published, url = post.get("published"), post["url"]
         if not published or not post.get("title"):
             continue

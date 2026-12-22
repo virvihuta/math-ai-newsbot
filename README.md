@@ -159,5 +159,7 @@ log, and the site shows each digest's cost under its heading.
   morning and skips it quietly.
 - **Anthropic and Meta AI have no feed.** The bot reads Anthropic's sitemap and Meta's blog
   page instead, so a redesign of either site can break them; the run then lists them as
-  unavailable and carries on. Anthropic and Meta only give a post's date, not its time.
+  unavailable and carries on. Anthropic's model launch pages carry no date at all, so the bot
+  remembers when it first saw each Anthropic page (in `state/state.json`) and treats a page as
+  new for 36 hours after that.
 - Coming next: Mastodon and Bluesky accounts as the free stand-in for X.

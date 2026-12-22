@@ -65,7 +65,9 @@ AI_MATH_BONUS = 2.0            # extra score for AI stories with a math angle (L
 # Lab blogs. Three have RSS; Anthropic is read from its sitemap and Meta from its blog
 # page (neither has a feed), so those two can break if the sites change.
 LABS = {
-    "Anthropic": {"sitemap": "https://www.anthropic.com/sitemap.xml", "path": "/news/"},
+    # Model launches live at /claude-..., posts at /news/... and /research/...
+    "Anthropic": {"sitemap": "https://www.anthropic.com/sitemap.xml",
+                  "path": r"^/(?:news/[^/]+|research/[^/]+|claude-[a-z0-9-]+)/?$"},
     "OpenAI": {"rss": "https://openai.com/news/rss.xml", "skip": r"/business/|customer-stories"},
     "Google DeepMind": {"rss": "https://deepmind.google/blog/rss.xml"},
     "Meta AI": {"listing": "https://ai.meta.com/blog/",

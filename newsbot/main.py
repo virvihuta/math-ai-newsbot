@@ -117,7 +117,7 @@ def run_digest(args, now: datetime, state: State, store: publish.Store) -> None:
         + run.fetch("r/math", sources.fetch_reddit, quiet=True)
         + run.fetch("Hugging Face", sources.fetch_hf)
         + [it for lab in config.LABS
-           for it in run.fetch(lab, lambda lab=lab: sources.fetch_lab(lab, config.LAB_WINDOW_HOURS))]
+           for it in run.fetch(lab, lambda lab=lab: sources.fetch_lab(lab, config.LAB_WINDOW_HOURS, state.pages))]
     )
     if {"arXiv", "Quanta", "Hacker News"} <= set(run.down):
         raise RuntimeError(f"every source failed: {', '.join(run.down)}")
@@ -185,7 +185,7 @@ def run_alert(args, now: datetime, state: State, store: publish.Store) -> None:
         run.fetch("Hacker News", lambda: sources.fetch_hn(12, 100))
         + run.fetch("Quanta", lambda: sources.fetch_quanta(window_days=0.5))
         + [it for lab, cfg in config.LABS.items() if cfg.get("alerts", True)
-           for it in run.fetch(lab, lambda lab=lab: sources.fetch_lab(lab, config.ALERT_LAB_WINDOW_HOURS))]
+           for it in run.fetch(lab, lambda lab=lab: sources.fetch_lab(lab, config.ALERT_LAB_WINDOW_HOURS, state.pages))]
     )
     items = [i for i in items if is_big(i) and not state.already_sent([i.id])]
     if not items:
@@ -225,6 +225,8 @@ def main(argv: list[str] | None = None) -> int:
     try:
         (run_digest if args.mode == "digest" else run_alert)(args, now, state, store)
         if not args.dry_run:
+            if state.pages_changed:   # a new lab page appeared: remember when, even if nothing was sent
+                state.save(now.date())
             store.clear_problem(args.mode)
         return 0
     except Exception as exc:  # noqa: BLE001 - show every crash on the page, then fail the run

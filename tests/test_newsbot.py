@@ -167,6 +167,34 @@ def test_anthropic_sitemap_and_meta_blog_page(monkeypatch):
     assert [i.title for i in sources.fetch_lab("Meta AI", 36)] == ["New thing"]
 
 
+def test_undated_launch_page_is_new_when_first_seen(monkeypatch):
+    """Model launch pages have no date: new = first seen in the window, remembered in state."""
+    long_ago = "2026-01-05T10:00:00Z"
+    sitemap = {"xml": "<url><loc>https://www.anthropic.com/claude-old-model</loc>"
+                      f"<lastmod>{long_ago}</lastmod></url>"}
+    pages = {"https://www.anthropic.com/claude-old-model": '<meta property="og:title" content="Introducing Old">',
+             "https://www.anthropic.com/claude-new-model":
+                 '<meta property="og:title" content="Introducing New"> cites a paper from May 22, 2025'}
+    monkeypatch.setattr("newsbot.net.get", lambda url, **k: _page_response(
+        sitemap["xml"] if url.endswith("sitemap.xml") else pages[url]))
+    seen = {}
+    assert sources.fetch_lab("Anthropic", 36, seen) == []          # first run: the old page is old
+    assert seen["https://www.anthropic.com/claude-old-model"].startswith("2026-01-05")
+    # The old page gets edited and a new launch page appears.
+    sitemap["xml"] = (f"<url><loc>https://www.anthropic.com/claude-old-model</loc><lastmod>{NOW.isoformat()}</lastmod></url>"
+                      "<url><loc>https://www.anthropic.com/claude-new-model</loc></url>")
+    assert [i.title for i in sources.fetch_lab("Anthropic", 36, seen)] == ["Introducing New"]
+
+
+def test_state_remembers_lab_pages(tmp_path):
+    st = State(str(tmp_path / "s.json"))
+    st.pages["https://x/a"] = "2026-12-22T10:00:00+00:00"
+    assert st.pages_changed
+    st.save(date(2026, 12, 22))
+    again = State(str(tmp_path / "s.json"))
+    assert again.pages == {"https://x/a": "2026-12-22T10:00:00+00:00"} and not again.pages_changed
+
+
 def test_hugging_face_keeps_well_upvoted_recent_papers(monkeypatch):
     when = NOW.isoformat().replace("+00:00", "Z")
     data = [
