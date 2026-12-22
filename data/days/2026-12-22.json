@@ -355,6 +355,221 @@
      "written_by": "claude-sonnet-5-5"
     }
    ]
+  },
+  {
+   "at": "2026-12-22T14:48:52+01:00",
+   "meta": {
+    "scanned": {
+     "arXiv": 1990,
+     "Quanta": 2,
+     "Hacker News": 68,
+     "Hugging Face": 8,
+     "Anthropic": 1,
+     "OpenAI": 3,
+     "Google DeepMind": 0,
+     "Meta AI": 0,
+     "Mistral": 0
+    },
+    "unavailable": [],
+    "model_problem": "",
+    "cost_usd": 0.053
+   },
+   "stories": [
+    {
+     "id": "quanta:disproof-of-a-flagship-hypothesis-leaves-computer-scientists-reeling-20261221",
+     "headline": "Quanta reports a disproof of a flagship hypothesis related to P versus NP",
+     "topics": [
+      "math"
+     ],
+     "badges": [
+      "big",
+      "unverified"
+     ],
+     "title": "Disproof of a Flagship Hypothesis Leaves Computer Scientists Reeling",
+     "one_liner": "Quanta Magazine, by Erica Klarreich, covers a disproof of a flagship hypothesis tied to a question closely related to P versus NP.",
+     "why_it_matters": "The text says the result upends core assumptions about how hard computational problems are. It touches the biggest open area in complexity theory.",
+     "primary": {
+      "url": "https://arxiv.org/abs/2607.10697",
+      "is_paper": true
+     },
+     "hook": "The final boss of computer science just got hit.",
+     "crazy_part": "Quanta says the result deals with a question closely related to P versus NP, and has upended core assumptions about how hard computational problems really are.",
+     "flags": [
+      "The candidate text does not name the hypothesis or the authors; confirm against the arXiv papers before posting."
+     ],
+     "verification": "news_coverage_only",
+     "verification_label": "News coverage only",
+     "hype_risk": "medium",
+     "links": [
+      {
+       "label": "Found via",
+       "url": "https://www.quantamagazine.org/disproof-of-a-flagship-hypothesis-leaves-computer-scientists-reeling-20261221/"
+      }
+     ],
+     "sources": [
+      "Quanta"
+     ],
+     "areas": [],
+     "authors": [
+      "Erica Klarreich"
+     ],
+     "score": 12.3,
+     "written_by": "claude-sonnet-5-5"
+    },
+    {
+     "id": "arxiv:2612.35182",
+     "headline": "New preprint claims an aperiodic set of two convex polygons",
+     "topics": [
+      "math"
+     ],
+     "badges": [],
+     "title": "An Aperiodic Set of Two Convex Polygons",
+     "one_liner": "Andrew Bayly posts a set of a convex pentagon and a convex heptagon that he claims is aperiodic, answering a question of Croft, Falconer and Guy.",
+     "why_it_matters": "The smallest known aperiodic sets of convex polygons with no matching rules had three tiles. This claims two, built by cutting a tile from the Smith-Myers-Kaplan-Goodman-Strauss family.",
+     "primary": {
+      "url": "https://arxiv.org/abs/2612.35182",
+      "is_paper": true
+     },
+     "hook": "Can two plain polygons tile the plane, but never repeat?",
+     "crazy_part": "The two tiles come from cutting Tile(4,3), a member of the aperiodic monotile family, into four pentagons and one heptagon.",
+     "flags": [
+      "Preprint: not peer reviewed yet"
+     ],
+     "verification": "preprint",
+     "verification_label": "Preprint (not peer reviewed)",
+     "hype_risk": "low",
+     "links": [],
+     "sources": [
+      "arXiv"
+     ],
+     "areas": [
+      "combinatorics"
+     ],
+     "authors": [
+      "Andrew Bayly"
+     ],
+     "score": 6.5,
+     "written_by": "claude-sonnet-5-5"
+    },
+    {
+     "id": "arxiv:2612.33470",
+     "headline": "New preprint claims a proof of the Borodin–Kostochka graph coloring conjecture",
+     "topics": [
+      "math"
+     ],
+     "badges": [],
+     "title": "A proof of the Borodin–Kostochka conjecture",
+     "one_liner": "Hongyang Wang posts a proof of the 1977 Borodin–Kostochka conjecture on coloring graphs of maximum degree at least 9 with no clique of order Δ.",
+     "why_it_matters": "It is a decades-old coloring conjecture, and the claim is short and direct. Graph coloring is a favorite for combinatorics audiences.",
+     "primary": {
+      "url": "https://arxiv.org/abs/2612.33470",
+      "is_paper": true
+     },
+     "hook": "Can you color a graph with one color fewer than its degree?",
+     "crazy_part": "The conjecture dates from 1977 and says every simple graph with Δ≥9 and no clique of order Δ is (Δ-1)-colorable.",
+     "flags": [
+      "Preprint: not peer reviewed yet",
+      "Single author claiming a 49-year-old conjecture; wait for expert reaction."
+     ],
+     "verification": "preprint",
+     "verification_label": "Preprint (not peer reviewed)",
+     "hype_risk": "medium",
+     "links": [],
+     "sources": [
+      "arXiv"
+     ],
+     "areas": [
+      "combinatorics"
+     ],
+     "authors": [
+      "Hongyang Wang"
+     ],
+     "score": 6.5,
+     "written_by": "claude-sonnet-5-5"
+    },
+    {
+     "id": "arxiv:2612.32252",
+     "headline": "Riemann-8K: a Lean-verified training dataset for AI math models",
+     "topics": [
+      "ai"
+     ],
+     "badges": [
+      "math related",
+      "unverified"
+     ],
+     "title": "Riemann-8K: Mining a Riemann Hypothesis Formalization for High-Quality Verified Training Data",
+     "one_liner": "Wei, Zou, Kong and Huang build Riemann-8K, 8,058 verified demonstrations from 4,139 theorems, from a Lean library tied to a claimed Riemann hypothesis proof.",
+     "why_it_matters": "It shows how large formal libraries can become training data for theorem-proving models, with gains reported on miniF2F and ProofNet.",
+     "primary": {
+      "url": "https://arxiv.org/abs/2612.32252",
+      "is_paper": true
+     },
+     "hook": "What happens when 17 million lines of Lean become training data?",
+     "crazy_part": "For Qwen3.8-27B, pass@4 on miniF2F rises from 39.34% to 70.49%.",
+     "flags": [
+      "Preprint: not peer reviewed yet",
+      "Claims progress on a famous open problem: wait for expert reaction",
+      "The abstract states a Riemann hypothesis proof by Levent Alpöge with Claude as background fact; this is not verified here and needs independent checking before posting."
+     ],
+     "verification": "preprint",
+     "verification_label": "Preprint (not peer reviewed)",
+     "hype_risk": "high",
+     "links": [],
+     "sources": [
+      "arXiv"
+     ],
+     "areas": [
+      "machine learning"
+     ],
+     "authors": [
+      "Lai Wei",
+      "Xiangyu Zou",
+      "Linghe Kong",
+      "Weiran Huang"
+     ],
+     "score": 7.4,
+     "written_by": "claude-sonnet-5-5"
+    },
+    {
+     "id": "arxiv:2612.35106",
+     "headline": "Preprint finds verified math results hidden in failed AI searches",
+     "topics": [
+      "ai"
+     ],
+     "badges": [
+      "math related",
+      "unverified"
+     ],
+     "title": "Beyond solution scores: formally verified mathematics from records of unsuccessful AI searches",
+     "one_liner": "Jiang Chang reports that records of unsuccessful AI searches yielded machine-verified bounds, including an improved lower bound in the quantitative Steinitz problem.",
+     "why_it_matters": "It claims failed AI attempts can hold real discoveries, including an improved bound in the quantitative Helly problem for volume.",
+     "primary": {
+      "url": "https://arxiv.org/abs/2612.35106",
+      "is_paper": true
+     },
+     "hook": "What if a failed AI search was secretly a discovery?",
+     "crazy_part": "A failed search for the exact four-dimensional Steinitz radius yielded a formula for arbitrary finite point sets, improving a lower bound from inverse quadratic to inverse linear in dimension.",
+     "flags": [
+      "Preprint: not peer reviewed yet",
+      "The claims are self-reported, and the author completed some arguments by hand."
+     ],
+     "verification": "preprint",
+     "verification_label": "Preprint (not peer reviewed)",
+     "hype_risk": "medium",
+     "links": [],
+     "sources": [
+      "arXiv"
+     ],
+     "areas": [
+      "AI"
+     ],
+     "authors": [
+      "Jiang Chang"
+     ],
+     "score": 7.7,
+     "written_by": "claude-sonnet-5-5"
+    }
+   ]
   }
  ],
  "alerts": []
