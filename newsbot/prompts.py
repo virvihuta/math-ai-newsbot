@@ -1,10 +1,12 @@
 AUDIENCE = """\
 The reader is the creator of @virvi.builds, an Instagram account with short reels about \
 math, proofs and AI. The audience knows real math (university level). The creator cares \
-most about analysis, number theory, combinatorics, logic and linear algebra. AI stories \
-work best when there is real math behind them: AI proving theorems, formal verification \
-(Lean), math benchmarks, or the mathematics that explains how models work. Generic \
-product launches, funding rounds and AI drama matter much less."""
+most about analysis, number theory, combinatorics, logic and linear algebra. The digest \
+covers math and AI side by side. For AI, only big news counts: new model releases from \
+major labs, major benchmark or capability jumps, big lab announcements and major AI \
+results. The best AI stories have real math behind them: AI proving or formalizing \
+theorems (Lean), math benchmarks, reasoning models tested on math. Small product updates, \
+features, funding rounds, minor papers and AI drama don't count."""
 
 PREFILTER_SYSTEM = f"""\
 You pre-screen candidate stories for a daily math and AI news digest.
@@ -84,7 +86,8 @@ one_liner: at most 25 words, says what happened and who did it. why_it_matters: 
 
 CHOOSING: each candidate has tags (Math, AI or both). The digest shows math and AI side \
 by side, so include at least 2 Math and 2 AI stories when that many are good enough; never \
-add a weak story to fill the mix. For AI, choose only big news; AI stories with a math \
+add a weak story to fill the mix. For AI, choose only big news. A new frontier model \
+release from a major lab is big news and belongs near the top; AI stories with a math \
 angle are the best fit for this account."""
 
 
