@@ -1,0 +1,227 @@
+{
+ "date": "2026-12-23",
+ "digests": [
+  {
+   "at": "2026-12-23T12:33:16+01:00",
+   "meta": {
+    "scanned": {
+     "arXiv": 1105,
+     "Quanta": 1,
+     "Hacker News": 86,
+     "Hugging Face": 20,
+     "Anthropic": 5,
+     "OpenAI": 3,
+     "Google DeepMind": 1,
+     "Meta AI": 0,
+     "Mistral": 1
+    },
+    "unavailable": [],
+    "model_problem": "",
+    "cost_usd": 0.0441
+   },
+   "stories": [
+    {
+     "id": "arxiv:2612.37321",
+     "headline": "New proof claims Erdős–Szekeres convex polygon conjecture holds up to polynomial factor",
+     "topics": [
+      "math"
+     ],
+     "badges": [
+      "big",
+      "unverified"
+     ],
+     "title": "The Erdős–Szekeres conjecture up to a polynomial factor",
+     "published": "2026-12-23T05:00:00+00:00",
+     "one_liner": "Yifan Hu, Guokuan Shao and Guozhen Shen post a preprint claiming ES(n) is at most 2^n + O(log n), close to the conjectured 2^(n-2)+1.",
+     "why_it_matters": "The 1935 Erdős–Szekeres conjecture on points in convex position is a classic of combinatorial geometry. The claimed bound would be a large step toward the conjectured value.",
+     "primary": {
+      "url": "https://arxiv.org/abs/2612.37321",
+      "is_paper": true
+     },
+     "hook": "The final boss of combinatorial geometry?",
+     "crazy_part": "Erdős and Szekeres conjectured in 1935 that ES(n) = 2^(n-2)+1. This preprint claims an upper bound of 2^n + O(log n), which would settle the conjecture up to a polynomial factor.",
+     "flags": [
+      "Preprint: not peer reviewed yet",
+      "Claims progress on a famous open problem: wait for expert reaction",
+      "The claimed bound is 2^n plus a log term, whereas the conjecture is 2^(n-2)+1. The title's wording needs care, since the gap between the two is a constant factor of 4 in the exponential term."
+     ],
+     "verification": "preprint",
+     "verification_label": "Preprint (not peer reviewed)",
+     "hype_risk": "high",
+     "links": [],
+     "sources": [
+      "arXiv"
+     ],
+     "areas": [
+      "combinatorics"
+     ],
+     "authors": [
+      "Yifan Hu",
+      "Guokuan Shao",
+      "Guozhen Shen"
+     ],
+     "score": 9.1,
+     "written_by": "claude-sonnet-5-5"
+    },
+    {
+     "id": "arxiv:2612.35780",
+     "headline": "Preprint claims lonely runner conjecture for speeds up to slightly above twice the runners",
+     "topics": [
+      "math"
+     ],
+     "badges": [
+      "unverified"
+     ],
+     "title": "The lonely runner conjecture for speeds slightly above twice the number of runners",
+     "published": "2026-12-23T05:00:00+00:00",
+     "one_liner": "Bogdan Dumitru and Mihai Nacu claim the lonely runner conjecture holds for large k when all speeds are at most (2+ε)k, with a Lean verification.",
+     "why_it_matters": "It would push past the earlier ranges of Tao (1.2k), Bohman–Peng and Pomerance. The authors say the main theorem and both intermediate statements are formally verified in Lean.",
+     "primary": {
+      "url": "https://arxiv.org/abs/2612.35780",
+      "is_paper": true
+     },
+     "hook": "Can a lonely runner always find a moment alone?",
+     "crazy_part": "The authors claim the result up to speeds (2+ε)k, and say the main theorem and both intermediate statements are formally verified in Lean.",
+     "flags": [
+      "Preprint: not peer reviewed yet",
+      "Claims progress on a famous open problem: wait for expert reaction",
+      "The compactness argument gives no numerical values for ε or k₀, and the result only covers large k."
+     ],
+     "verification": "preprint",
+     "verification_label": "Preprint (not peer reviewed)",
+     "hype_risk": "medium",
+     "links": [],
+     "sources": [
+      "arXiv"
+     ],
+     "areas": [
+      "combinatorics"
+     ],
+     "authors": [
+      "Bogdan Dumitru",
+      "Mihai Nacu"
+     ],
+     "score": 6.5,
+     "written_by": "claude-sonnet-5-5"
+    },
+    {
+     "id": "arxiv:2612.36683",
+     "headline": "Preprint claims proof of Swanepoel's penny graph edge bound conjecture, formalized in Lean",
+     "topics": [
+      "math"
+     ],
+     "badges": [],
+     "title": "A Full Affirmative Proof of Swanepoel's Conjecture on Penny Graphs",
+     "published": "2026-12-23T05:00:00+00:00",
+     "one_liner": "Naveen Stewart claims to prove that a triangle-free penny graph on n vertices has at most floor(2n - 2√n) edges, with a Lean 4 formalization.",
+     "why_it_matters": "It is a clean discrete geometry conjecture from 2009 with an exact bound. A Lean formalization, if it checks out, makes the claim easier to trust.",
+     "primary": {
+      "url": "https://arxiv.org/abs/2612.36683",
+      "is_paper": true
+     },
+     "hook": "How many pennies can touch without forming a triangle?",
+     "crazy_part": "The author claims the exact bound floor(2n - 2√n) and says the result is Lean 4 formalized.",
+     "flags": [
+      "Preprint: not peer reviewed yet",
+      "The abstract mentions Palomar registration, and nothing in the text says what that is or whether it is independent. Check the Lean code covers the full statement."
+     ],
+     "verification": "preprint",
+     "verification_label": "Preprint (not peer reviewed)",
+     "hype_risk": "medium",
+     "links": [],
+     "sources": [
+      "arXiv"
+     ],
+     "areas": [
+      "combinatorics"
+     ],
+     "authors": [
+      "Naveen Stewart"
+     ],
+     "score": 7.8,
+     "written_by": "claude-sonnet-5-5"
+    },
+    {
+     "id": "lab:mistral.ai/news/mistral-discovery",
+     "headline": "Mistral launches Mistral Discovery, a research team building open models for science",
+     "topics": [
+      "ai"
+     ],
+     "badges": [
+      "big",
+      "math related"
+     ],
+     "title": "Mistral Discovery: Frontier AI in the hands of scientists",
+     "published": "2026-12-22T12:00:42+00:00",
+     "one_liner": "Mistral announced Mistral Discovery, a research team making open models, datasets and tools with scientists in physics, chemistry and mathematics.",
+     "why_it_matters": "A major lab is pointing open models at mathematics among other sciences. The post names no specific model or result.",
+     "primary": {
+      "url": "https://mistral.ai/news/mistral-discovery/",
+      "is_paper": true
+     },
+     "hook": "Is an open AI model coming for math research?",
+     "crazy_part": "Mistral says it is building open models, datasets and tools together with scientists, including mathematicians.",
+     "flags": [
+      "The text gives no model, benchmark or math result, only the team announcement."
+     ],
+     "verification": "company_claim",
+     "verification_label": "Company or lab claim",
+     "hype_risk": "medium",
+     "links": [],
+     "sources": [
+      "Mistral",
+      "Hacker News"
+     ],
+     "areas": [],
+     "authors": [
+      "Mistral"
+     ],
+     "score": 12.5,
+     "written_by": "claude-sonnet-5-5"
+    },
+    {
+     "id": "hn:51012173",
+     "headline": "Google DeepMind post says Gemini is back at the frontier",
+     "topics": [
+      "ai"
+     ],
+     "badges": [
+      "big",
+      "unverified"
+     ],
+     "title": "Google got Gemini back to the frontier",
+     "published": "2026-12-22T19:47:35+00:00",
+     "one_liner": "A Google blog Q&A with Melvin Johnson on Gemini post-training is shared under the title 'Google got Gemini back to the frontier'.",
+     "why_it_matters": "It could signal a competitive model release from a major lab. The candidate has no text, so details are unknown.",
+     "primary": {
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/",
+      "is_paper": true
+     },
+     "hook": "Did Google just catch up in the AI race?",
+     "crazy_part": "The post is a Q&A about Gemini post-training, and the title claims Gemini is back at the frontier.",
+     "flags": [
+      "Only one source so far",
+      "No text is available, so no model name, benchmark or math result can be confirmed. Read the post first."
+     ],
+     "verification": "community_discussion",
+     "verification_label": "Community discussion",
+     "hype_risk": "high",
+     "links": [
+      {
+       "label": "HN discussion",
+       "url": "https://news.ycombinator.com/item?id=51012173"
+      }
+     ],
+     "sources": [
+      "Hacker News"
+     ],
+     "areas": [],
+     "authors": [],
+     "score": 10.0,
+     "written_by": "claude-sonnet-5-5"
+    }
+   ]
+  }
+ ],
+ "alerts": []
+}

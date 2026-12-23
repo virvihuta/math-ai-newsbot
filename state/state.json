@@ -19,12 +19,18 @@
   "arxiv:2612.35106": "2026-12-22",
   "arxiv:2612.35182": "2026-12-22",
   "arxiv:2612.35306": "2026-12-22",
+  "arxiv:2612.35780": "2026-12-23",
+  "arxiv:2612.36683": "2026-12-23",
+  "arxiv:2612.37321": "2026-12-23",
   "hn:50989626": "2026-12-22",
   "hn:50990663": "2026-12-22",
   "hn:50995718": "2026-12-22",
   "hn:50999499": "2026-12-22",
   "hn:51002983": "2026-12-22",
+  "hn:51008586": "2026-12-23",
+  "hn:51012173": "2026-12-23",
   "lab:anthropic.com/claude-opus-5-6-and-sonnet-5-6": "2026-12-22",
+  "lab:mistral.ai/news/mistral-discovery": "2026-12-23",
   "lab:openai.com/index/gpt-ada-physics": "2026-12-22",
   "quanta:disproof-of-a-flagship-hypothesis-leaves-computer-scientists-reeling-20261221": "2026-12-22"
  },
@@ -57,6 +63,14 @@
    "hn:50989626",
    "arxiv:2612.32324",
    "arxiv:2612.31375"
+  ],
+  "2026-12-23": [
+   "arxiv:2612.37321",
+   "arxiv:2612.35780",
+   "arxiv:2612.36683",
+   "lab:mistral.ai/news/mistral-discovery",
+   "hn:51008586",
+   "hn:51012173"
   ]
  },
  "alerts": {},
