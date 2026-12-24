@@ -1,0 +1,223 @@
+{
+ "date": "2026-12-24",
+ "digests": [
+  {
+   "at": "2026-12-24T12:35:43+01:00",
+   "meta": {
+    "scanned": {
+     "arXiv": 1006,
+     "Quanta": 2,
+     "Hacker News": 60,
+     "Hugging Face": 26,
+     "Anthropic": 3,
+     "OpenAI": 2,
+     "Google DeepMind": 0,
+     "Meta AI": 0,
+     "Mistral": 0
+    },
+    "unavailable": [],
+    "model_problem": "",
+    "cost_usd": 0.0477
+   },
+   "stories": [
+    {
+     "id": "arxiv:2612.37886",
+     "headline": "New preprint gives counterexample to Kahn's 1991 conjecture on matroid bases",
+     "topics": [
+      "math"
+     ],
+     "badges": [],
+     "title": "A counterexample to Kahn's conjecture on matroid bases",
+     "published": "2026-12-24T05:00:00+00:00",
+     "one_liner": "Nicholas Harvey posts a counterexample to Kahn's 1991 conjecture, which generalizes Rota's basis conjecture and Dinitz's conjecture, for every even n at least 4.",
+     "why_it_matters": "Kahn's conjecture generalizes both Rota's basis conjecture and Dinitz's conjecture. The counterexample reportedly needs only four distinct bases of a graphic matroid.",
+     "primary": {
+      "url": "https://arxiv.org/abs/2612.37886",
+      "is_paper": true
+     },
+     "hook": "What breaks when you only need four bases?",
+     "crazy_part": "The counterexample works for every even n at least 4, using only four distinct bases of a graphic matroid.",
+     "flags": [
+      "Preprint: not peer reviewed yet",
+      "The text does not say whether the result affects Rota's basis conjecture or Dinitz's conjecture themselves; it only concerns the generalization."
+     ],
+     "verification": "preprint",
+     "verification_label": "Preprint (not peer reviewed)",
+     "hype_risk": "medium",
+     "links": [],
+     "sources": [
+      "arXiv"
+     ],
+     "areas": [
+      "combinatorics"
+     ],
+     "authors": [
+      "Nicholas J. A. Harvey"
+     ],
+     "score": 9.1,
+     "written_by": "claude-sonnet-5-5"
+    },
+    {
+     "id": "arxiv:2612.38451",
+     "headline": "New proof claims Tao's sum-difference conjecture, with Lean verification",
+     "topics": [
+      "math"
+     ],
+     "badges": [],
+     "title": "A proof of Tao's conjecture on sum-difference exponents and rational complexity",
+     "published": "2026-12-24T05:00:00+00:00",
+     "one_liner": "Eric Li posts a proof of the conjecture in Tao's paper on sum-difference exponents for boundedly many slopes, and says the results were formally verified in Lean.",
+     "why_it_matters": "It combines additive combinatorics with number theory and comes with a claimed Lean check. The main step is an interpolation inequality.",
+     "primary": {
+      "url": "https://arxiv.org/abs/2612.38451",
+      "is_paper": true
+     },
+     "hook": "Can you hide many differences in one polynomial?",
+     "crazy_part": "The proof encodes many independent elements of a difference set in the coefficients of one polynomial, so the sampling cost is shared. The paper says the results are verified in Lean.",
+     "flags": [
+      "Preprint: not peer reviewed yet",
+      "The Lean verification is stated by the author and was not checked here."
+     ],
+     "verification": "preprint",
+     "verification_label": "Preprint (not peer reviewed)",
+     "hype_risk": "medium",
+     "links": [],
+     "sources": [
+      "arXiv"
+     ],
+     "areas": [
+      "combinatorics",
+      "number theory"
+     ],
+     "authors": [
+      "Eric Li"
+     ],
+     "score": 9.1,
+     "written_by": "claude-sonnet-5-5"
+    },
+    {
+     "id": "lab:anthropic.com/research/tools-for-a-golden-library",
+     "headline": "Anthropic and mathematicians formalize quantum topology in Lean, building a library",
+     "topics": [
+      "ai"
+     ],
+     "badges": [
+      "math related"
+     ],
+     "title": "Tools for building a golden library for all of mathematics",
+     "published": "2026-12-23T20:39:44.224000+00:00",
+     "one_liner": "Anthropic engineers worked with mathematicians to formalize the current state of quantum topology in Lean; quantum topologist David Jordan wrote a guest post about it.",
+     "why_it_matters": "It is a big lab backing a large formalization effort in research-level mathematics. Jordan discusses how the library might help mathematicians.",
+     "primary": {
+      "url": "https://www.anthropic.com/research/tools-for-a-golden-library",
+      "is_paper": true
+     },
+     "hook": "Can AI help build a library of all mathematics?",
+     "crazy_part": "Anthropic engineers and mathematicians are formalizing the current state of quantum topology in Lean.",
+     "flags": [
+      "The text gives no scale or size of the library."
+     ],
+     "verification": "company_claim",
+     "verification_label": "Company or lab claim",
+     "hype_risk": "low",
+     "links": [],
+     "sources": [
+      "Anthropic"
+     ],
+     "areas": [],
+     "authors": [
+      "Anthropic"
+     ],
+     "score": 9.0,
+     "written_by": "claude-sonnet-5-5"
+    },
+    {
+     "id": "arxiv:2612.39264",
+     "headline": "New proof claims the Lovász–Simonovits conjecture on minimum cliques in graphs",
+     "topics": [
+      "math"
+     ],
+     "badges": [],
+     "title": "A proof of the Lovász–Simonovits conjecture",
+     "published": "2026-12-24T05:00:00+00:00",
+     "one_liner": "Jianfeng Hou, Caiyun Hu and Hezhi Wang claim a proof of the Lovász–Simonovits conjecture and characterize all extremal graphs.",
+     "why_it_matters": "The result would determine the minimum number of r-cliques in a graph with n vertices and e edges. It is claimed for every n when r=3 and for large n when r is at least 4.",
+     "primary": {
+      "url": "https://arxiv.org/abs/2612.39264",
+      "is_paper": true
+     },
+     "hook": "How few triangles must a graph with e edges have?",
+     "crazy_part": "The proof combines an inequality for independent triples in the complement with estimates on logarithmic coefficients of its independence polynomial.",
+     "flags": [
+      "Preprint: not peer reviewed yet"
+     ],
+     "verification": "preprint",
+     "verification_label": "Preprint (not peer reviewed)",
+     "hype_risk": "medium",
+     "links": [],
+     "sources": [
+      "arXiv"
+     ],
+     "areas": [
+      "combinatorics"
+     ],
+     "authors": [
+      "Jianfeng Hou",
+      "Caiyun Hu",
+      "Hezhi Wang"
+     ],
+     "score": 10.4,
+     "written_by": "claude-sonnet-5-5"
+    },
+    {
+     "id": "arxiv:2612.38824",
+     "headline": "New benchmark tests whether AI models can refute open conjectures with counterexamples",
+     "topics": [
+      "ai"
+     ],
+     "badges": [
+      "math related",
+      "unverified"
+     ],
+     "title": "OpenProblemBench: Counterexample Benchmarking LLMs on Constructing Refutations for Frontier Mathematical Conjectures",
+     "published": "2026-12-24T05:00:00+00:00",
+     "one_liner": "OpenProblemBench tests LLMs on finding counterexamples to open conjectures; the authors report GPT-6.1 Sol found 12 accepted counterexamples among 86 Fields-Medalist-linked conjectures.",
+     "why_it_matters": "Counterexamples can be checked once supplied, so this avoids costly specialist review. It tests AI on open math problems rather than known answers.",
+     "primary": {
+      "url": "https://arxiv.org/abs/2612.38824",
+      "is_paper": true
+     },
+     "hook": "Can AI disprove a Fields Medalist's conjecture?",
+     "crazy_part": "On the 86 Fields-Medalist-associated conjectures, GPT-6.1 Sol reportedly found 12 accepted counterexamples (14.0%); the other models found 4 to 5.",
+     "flags": [
+      "Preprint: not peer reviewed yet",
+      "Results are self-reported by the authors.",
+      "The text does not say what the accepted counterexamples are or how they were checked."
+     ],
+     "verification": "preprint",
+     "verification_label": "Preprint (not peer reviewed)",
+     "hype_risk": "high",
+     "links": [],
+     "sources": [
+      "arXiv"
+     ],
+     "areas": [
+      "AI",
+      "machine learning"
+     ],
+     "authors": [
+      "Tianning Xiao",
+      "Zhiyi Li",
+      "Sihan Hu",
+      "Ruisi Wang",
+      "Youjin Deng",
+      "Kun Chen"
+     ],
+     "score": 7.7,
+     "written_by": "claude-sonnet-5-5"
+    }
+   ]
+  }
+ ],
+ "alerts": []
+}
