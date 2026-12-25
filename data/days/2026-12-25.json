@@ -1,0 +1,232 @@
+{
+ "date": "2026-12-25",
+ "digests": [
+  {
+   "at": "2026-12-25T12:36:06+01:00",
+   "meta": {
+    "scanned": {
+     "arXiv": 875,
+     "Quanta": 2,
+     "Hacker News": 47,
+     "Hugging Face": 21,
+     "Anthropic": 0,
+     "OpenAI": 0,
+     "Google DeepMind": 0,
+     "Meta AI": 0,
+     "Mistral": 0
+    },
+    "unavailable": [],
+    "model_problem": "",
+    "cost_usd": 0.0444
+   },
+   "stories": [
+    {
+     "id": "arxiv:2612.40142",
+     "headline": "New proof claims Bouchet's 6-flow conjecture on signed graphs",
+     "topics": [
+      "math"
+     ],
+     "badges": [
+      "big"
+     ],
+     "title": "A proof of Bouchet's 6-flow conjecture",
+     "published": "2026-12-25T05:00:00+00:00",
+     "one_liner": "Miaomiao Han, Jiaao Li, You Lu and Rong Luo post a preprint claiming a proof that every flow-admissible signed graph has a nowhere-zero 6-flow.",
+     "why_it_matters": "Bouchet's 6-flow conjecture is a well-known open problem in graph theory about flows on signed graphs. If the proof holds, it settles a long-standing conjecture.",
+     "primary": {
+      "url": "https://arxiv.org/abs/2612.40142",
+      "is_paper": true
+     },
+     "hook": "The final boss of signed graph flows?",
+     "crazy_part": "The authors claim every flow-admissible signed graph admits a nowhere-zero 6-flow, which is exactly what Bouchet's conjecture says.",
+     "flags": [
+      "Preprint: not peer reviewed yet",
+      "The abstract is a single sentence, so the method can't be judged from the text",
+      "Needs expert checking before being called settled"
+     ],
+     "verification": "preprint",
+     "verification_label": "Preprint (not peer reviewed)",
+     "hype_risk": "medium",
+     "links": [],
+     "sources": [
+      "arXiv"
+     ],
+     "areas": [
+      "combinatorics"
+     ],
+     "authors": [
+      "Miaomiao Han",
+      "Jiaao Li",
+      "You Lu",
+      "Rong Luo"
+     ],
+     "score": 11.7,
+     "written_by": "claude-sonnet-5-5"
+    },
+    {
+     "id": "arxiv:2612.40705",
+     "headline": "New self-contained combinatorial proof of the density Hales-Jewett theorem",
+     "topics": [
+      "math",
+      "ai"
+     ],
+     "badges": [
+      "big"
+     ],
+     "title": "A proof of the density Hales-Jewett theorem",
+     "published": "2026-12-25T05:00:00+00:00",
+     "one_liner": "Hubička, Konečný and Todorčević post a preprint giving a self-contained combinatorial proof of the density Hales-Jewett theorem, by induction on alphabet size.",
+     "why_it_matters": "The density Hales-Jewett theorem is a central result in Ramsey-type combinatorics. A new elementary proof route is of interest to this audience.",
+     "primary": {
+      "url": "https://arxiv.org/abs/2612.40705",
+      "is_paper": true
+     },
+     "hook": "What if a famous combinatorics theorem had a new proof?",
+     "crazy_part": "The proof works by induction on the alphabet size, packing subspaces in sections of insensitive sets and using double counting of substitutions.",
+     "flags": [
+      "Preprint: not peer reviewed yet",
+      "The theorem is already known; the claim is a new proof, not a new result",
+      "The Math + AI tag is not supported by the text, which has no AI content"
+     ],
+     "verification": "preprint",
+     "verification_label": "Preprint (not peer reviewed)",
+     "hype_risk": "medium",
+     "links": [],
+     "sources": [
+      "arXiv"
+     ],
+     "areas": [
+      "combinatorics",
+      "logic"
+     ],
+     "authors": [
+      "Jan Hubi\\v{c}ka",
+      "Mat\\v{e}j Kone\\v{c}n\\'y",
+      "Stevo Todor\\v{c}evi\\'c"
+     ],
+     "score": 10.4,
+     "written_by": "claude-sonnet-5-5"
+    },
+    {
+     "id": "arxiv:2612.41430",
+     "headline": "Preprint disproves Tuza's saturation conjecture with a 111-vertex graph",
+     "topics": [
+      "math"
+     ],
+     "badges": [],
+     "title": "A counterexample to Tuza's saturation conjecture",
+     "published": "2026-12-25T05:00:00+00:00",
+     "one_liner": "Mei Lu, Yilin Pan and Haixiang Zhang claim a 3-connected graph H on 111 vertices for which sat(n,H)/n does not converge.",
+     "why_it_matters": "Tuza's conjecture said this ratio always converges for any graph H with an edge. A counterexample would show saturation numbers can behave less regularly than expected.",
+     "primary": {
+      "url": "https://arxiv.org/abs/2612.41430",
+      "is_paper": true
+     },
+     "hook": "What if sat(n,H)/n never settles down?",
+     "crazy_part": "The counterexample is one explicit 3-connected graph on 111 vertices.",
+     "flags": [
+      "Preprint: not peer reviewed yet"
+     ],
+     "verification": "preprint",
+     "verification_label": "Preprint (not peer reviewed)",
+     "hype_risk": "low",
+     "links": [],
+     "sources": [
+      "arXiv"
+     ],
+     "areas": [
+      "combinatorics"
+     ],
+     "authors": [
+      "Mei Lu",
+      "Yilin Pan",
+      "Haixiang Zhang"
+     ],
+     "score": 9.1,
+     "written_by": "claude-sonnet-5-5"
+    },
+    {
+     "id": "arxiv:2612.39772",
+     "headline": "Linear-attention transformers proved Turing complete, checked in Lean 4",
+     "topics": [
+      "ai"
+     ],
+     "badges": [
+      "math related"
+     ],
+     "title": "Linear-Attention Transformers Are Turing Complete: A Machine-Checked Proof in Lean 4",
+     "published": "2026-12-25T05:00:00+00:00",
+     "one_liner": "Shaotong Sun posts a preprint with a Lean 4 proof that single-layer linear-attention transformers can compute any partial recursive function.",
+     "why_it_matters": "It gives a machine-checked statement about what linear-attention models can compute. It also ties precision to expressiveness: fixed precision gives only regular languages.",
+     "primary": {
+      "url": "https://arxiv.org/abs/2612.39772",
+      "is_paper": true
+     },
+     "hook": "Can a transformer compute anything computable?",
+     "crazy_part": "One fixed single-layer transformer per function halts exactly when f(n) is defined, and the whole proof is checked in Lean 4 using only standard axioms.",
+     "flags": [
+      "Preprint: not peer reviewed yet",
+      "Needs unbounded precision, which the author calls an idealization, so it does not describe real deployed models"
+     ],
+     "verification": "preprint",
+     "verification_label": "Preprint (not peer reviewed)",
+     "hype_risk": "low",
+     "links": [],
+     "sources": [
+      "arXiv"
+     ],
+     "areas": [
+      "machine learning"
+     ],
+     "authors": [
+      "Shaotong Sun"
+     ],
+     "score": 7.4,
+     "written_by": "claude-sonnet-5-5"
+    },
+    {
+     "id": "arxiv:2612.40714",
+     "headline": "Human and AI Lean formalizations of Hochster's theorem compared",
+     "topics": [
+      "ai"
+     ],
+     "badges": [
+      "math related"
+     ],
+     "title": "A Comparison of Human and AI-Generated Formalisations of Hochster's Theorem",
+     "published": "2026-12-25T05:00:00+00:00",
+     "one_liner": "Browne, Li and Salvi present two Lean formalizations of Hochster's theorem, one from an autoformalization pipeline and one written by hand, and compare them.",
+     "why_it_matters": "It is a direct side-by-side test of AI against human formalization on real research-level mathematics. Both versions are public.",
+     "primary": {
+      "url": "https://arxiv.org/abs/2612.40714",
+      "is_paper": true
+     },
+     "hook": "Who formalizes better, human or AI?",
+     "crazy_part": "The authors do not declare a winner; they compare reusability, conciseness, elaboration time and faithfulness to the original math.",
+     "flags": [
+      "Preprint: not peer reviewed yet",
+      "The text gives no quantitative results"
+     ],
+     "verification": "preprint",
+     "verification_label": "Preprint (not peer reviewed)",
+     "hype_risk": "low",
+     "links": [],
+     "sources": [
+      "arXiv"
+     ],
+     "areas": [
+      "AI"
+     ],
+     "authors": [
+      "Archibald Browne",
+      "Fangming Li",
+      "Cristopher Salvi"
+     ],
+     "score": 6.75,
+     "written_by": "claude-sonnet-5-5"
+    }
+   ]
+  }
+ ],
+ "alerts": []
+}
