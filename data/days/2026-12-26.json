@@ -1,0 +1,115 @@
+{
+ "date": "2026-12-26",
+ "digests": [
+  {
+   "at": "2026-12-26T12:01:38+01:00",
+   "meta": {
+    "scanned": {
+     "arXiv": 0,
+     "Quanta": 1,
+     "Hacker News": 64,
+     "Hugging Face": 10,
+     "Anthropic": 0,
+     "OpenAI": 0,
+     "Google DeepMind": 0,
+     "Meta AI": 0,
+     "Mistral": 0
+    },
+    "unavailable": [],
+    "model_problem": "",
+    "cost_usd": 0.0122
+   },
+   "stories": [
+    {
+     "id": "hn:51056347",
+     "headline": "Claude Opus 5.6 reported at number one on Artificial Analysis index",
+     "topics": [
+      "ai"
+     ],
+     "badges": [
+      "big",
+      "unverified"
+     ],
+     "title": "Claude Opus 5.6 takes the #1 spot on the Artificial Analysis Intelligence Index",
+     "published": "2026-12-26T01:55:21+00:00",
+     "one_liner": "Artificial Analysis reports that Claude Opus 5.6 takes the top spot on its Intelligence Index, according to a Hacker News post.",
+     "why_it_matters": "A new frontier model release from a major lab is big AI news. The source text gives no math benchmark details, so the math angle is unknown.",
+     "primary": {
+      "url": "https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6",
+      "is_paper": false
+     },
+     "hook": "Which AI model is number one right now?",
+     "crazy_part": "Claude Opus 5.6 is reported to have taken the #1 spot on the Artificial Analysis Intelligence Index.",
+     "flags": [
+      "No primary source found: the link is coverage, not the paper",
+      "Only one source so far",
+      "Only the title is available, with no scores or methodology",
+      "The index is a third-party aggregate, so check what it measures and the margin over rivals"
+     ],
+     "verification": "news_coverage_only",
+     "verification_label": "News coverage only",
+     "hype_risk": "medium",
+     "links": [
+      {
+       "label": "HN discussion",
+       "url": "https://news.ycombinator.com/item?id=51056347"
+      }
+     ],
+     "sources": [
+      "Hacker News"
+     ],
+     "areas": [],
+     "authors": [],
+     "score": 9.33,
+     "written_by": "claude-sonnet-5-5"
+    },
+    {
+     "id": "hn:51049767",
+     "headline": "John Baez posts about Post-Millennium Problem 1 with linked arXiv papers",
+     "topics": [
+      "math"
+     ],
+     "badges": [
+      "unverified"
+     ],
+     "title": "Post-Millennium Problem 1",
+     "published": "2026-12-25T14:11:51+00:00",
+     "one_liner": "John Baez's blog has a post titled Post-Millennium Problem 1, linking to two arXiv papers. It is trending on Hacker News.",
+     "why_it_matters": "The candidate has only a title and links, so the actual problem and result are unknown. Read the arXiv papers before deciding whether it suits a reel.",
+     "primary": {
+      "url": "https://arxiv.org/abs/2612.09198",
+      "is_paper": true
+     },
+     "hook": "What comes after the Millennium Problems?",
+     "crazy_part": "A post titled Post-Millennium Problem 1 links to two arXiv papers and has drawn 151 points on Hacker News.",
+     "flags": [
+      "Only one source so far",
+      "No text available, so the content of the problem is unverified",
+      "Unclear which of the two arXiv papers is the main source"
+     ],
+     "verification": "community_discussion",
+     "verification_label": "Community discussion",
+     "hype_risk": "high",
+     "links": [
+      {
+       "label": "Found via",
+       "url": "https://johncarlosbaez.wordpress.com/2026/12/25/post-millennium-problem-1/"
+      },
+      {
+       "label": "HN discussion",
+       "url": "https://news.ycombinator.com/item?id=51049767"
+      }
+     ],
+     "sources": [
+      "Hacker News"
+     ],
+     "areas": [],
+     "authors": [],
+     "score": 7.61,
+     "written_by": "claude-sonnet-5-5"
+    }
+   ]
+  }
+ ],
+ "alerts": []
+}
