@@ -44,7 +44,8 @@
   "lab:anthropic.com/research/tools-for-a-golden-library": "2026-12-24",
   "lab:mistral.ai/news/mistral-discovery": "2026-12-23",
   "lab:openai.com/index/gpt-ada-physics": "2026-12-22",
-  "quanta:disproof-of-a-flagship-hypothesis-leaves-computer-scientists-reeling-20261221": "2026-12-22"
+  "quanta:disproof-of-a-flagship-hypothesis-leaves-computer-scientists-reeling-20261221": "2026-12-22",
+  "quanta:the-year-mathematics-changed-forever-20261223": "2026-12-27"
  },
  "digests": {
   "2026-12-22": [
@@ -101,6 +102,9 @@
   "2026-12-26": [
    "hn:51056347",
    "hn:51049767"
+  ],
+  "2026-12-27": [
+   "quanta:the-year-mathematics-changed-forever-20261223"
   ]
  },
  "alerts": {},

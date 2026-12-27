@@ -1,0 +1,65 @@
+{
+ "date": "2026-12-27",
+ "digests": [
+  {
+   "at": "2026-12-27T12:12:50+01:00",
+   "meta": {
+    "scanned": {
+     "arXiv": 0,
+     "Quanta": 1,
+     "Hacker News": 51,
+     "Hugging Face": 0,
+     "Anthropic": 0,
+     "OpenAI": 0,
+     "Google DeepMind": 0,
+     "Meta AI": 0,
+     "Mistral": 0
+    },
+    "unavailable": [],
+    "model_problem": "",
+    "cost_usd": 0.0083
+   },
+   "stories": [
+    {
+     "id": "quanta:the-year-mathematics-changed-forever-20261223",
+     "headline": "Quanta recaps the year's biggest math breakthroughs, many AI-powered proofs",
+     "topics": [
+      "math"
+     ],
+     "badges": [
+      "unverified"
+     ],
+     "title": "The Year Mathematics Changed Forever",
+     "published": "2026-12-23T15:18:59+00:00",
+     "one_liner": "Quanta Magazine published its year-end video recapping the biggest mathematics breakthroughs, which it says included a torrent of AI-powered proofs.",
+     "why_it_matters": "It is a mainstream overview of how AI-assisted proofs shaped the year in math. It could be a useful frame for a year-in-review reel.",
+     "primary": {
+      "url": "https://www.quantamagazine.org/the-year-mathematics-changed-forever-20261223/",
+      "is_paper": false
+     },
+     "hook": "The year math changed forever?",
+     "crazy_part": "Quanta says the video had to race to keep up with a torrent of AI-powered proofs.",
+     "flags": [
+      "No primary source found: the link is coverage, not the paper",
+      "The text is only a one-sentence blurb, with no specific results named",
+      "'Groundbreaking' is Quanta's wording, so check each proof before citing it"
+     ],
+     "verification": "news_coverage_only",
+     "verification_label": "News coverage only",
+     "hype_risk": "medium",
+     "links": [],
+     "sources": [
+      "Quanta"
+     ],
+     "areas": [],
+     "authors": [
+      "Emily Buder"
+     ],
+     "score": 10.6,
+     "written_by": "claude-sonnet-5-5"
+    }
+   ]
+  }
+ ],
+ "alerts": []
+}
