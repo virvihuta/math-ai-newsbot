@@ -1,0 +1,112 @@
+{
+ "date": "2026-12-28",
+ "digests": [
+  {
+   "at": "2026-12-28T14:15:41+01:00",
+   "meta": {
+    "scanned": {
+     "arXiv": 0,
+     "Quanta": 0,
+     "Hacker News": 50,
+     "Hugging Face": 3,
+     "Anthropic": 0,
+     "OpenAI": 0,
+     "Google DeepMind": 1,
+     "Meta AI": 0,
+     "Mistral": 0
+    },
+    "unavailable": [],
+    "model_problem": "",
+    "cost_usd": 0.0127
+   },
+   "stories": [
+    {
+     "id": "hn:51080492",
+     "headline": "Researchers use a Lean formalization of the Riemann Hypothesis to boost Qwen's math",
+     "topics": [
+      "math",
+      "ai"
+     ],
+     "badges": [
+      "unverified"
+     ],
+     "title": "Researchers use RH lean formalization to leap frog Qwens's math abilities",
+     "published": "2026-12-28T01:49:16+00:00",
+     "one_liner": "An arXiv paper, discussed on Hacker News, apparently uses a Lean formalization of the Riemann Hypothesis to improve the math abilities of Qwen models.",
+     "why_it_matters": "If the title is accurate, it links formal proof tooling in Lean with training language models on math. The details need checking in the paper.",
+     "primary": {
+      "url": "https://arxiv.org/abs/2612.32252",
+      "is_paper": true
+     },
+     "hook": "Can the Riemann Hypothesis train an AI?",
+     "crazy_part": "According to the title, a Lean formalization of the Riemann Hypothesis was used to leap-frog Qwen's math abilities.",
+     "flags": [
+      "Only one source so far",
+      "Only the title is available, with no abstract or results to check",
+      "Unclear what exactly was formalized or how 'leap frog' is measured",
+      "Authors and benchmarks are unknown"
+     ],
+     "verification": "preprint",
+     "verification_label": "Preprint (not peer reviewed)",
+     "hype_risk": "high",
+     "links": [
+      {
+       "label": "HN discussion",
+       "url": "https://news.ycombinator.com/item?id=51080492"
+      }
+     ],
+     "sources": [
+      "Hacker News"
+     ],
+     "areas": [],
+     "authors": [],
+     "score": 10.53,
+     "written_by": "claude-sonnet-5-5"
+    },
+    {
+     "id": "hn:51085553",
+     "headline": "Blog reports insecure RSA keys in China's passport-issuing certificates",
+     "topics": [
+      "math"
+     ],
+     "badges": [
+      "unverified"
+     ],
+     "title": "Insecure RSA Keys in China's Passport-Issuing Certificates",
+     "published": "2026-12-28T11:07:42+00:00",
+     "one_liner": "A security blog post reports that RSA keys in certificates used for China's passport issuing are insecure.",
+     "why_it_matters": "RSA security rests on number theory, so weak keys are a concrete case of the math failing in practice. Details of the weakness are not given in the text.",
+     "primary": {
+      "url": "https://blog.hboeck.de/archives/911-Insecure-RSA-Keys-in-Chinas-Passport-issuing-certificates.html",
+      "is_paper": false
+     },
+     "hook": "What makes an RSA key insecure?",
+     "crazy_part": "The title says the weak RSA keys sit in the certificates that China uses to issue passports.",
+     "flags": [
+      "No primary source found: the link is coverage, not the paper",
+      "Only one source so far",
+      "Only the title is available, so the actual flaw is unknown",
+      "Verify the claim and the technical details in the blog post before posting"
+     ],
+     "verification": "news_coverage_only",
+     "verification_label": "News coverage only",
+     "hype_risk": "high",
+     "links": [
+      {
+       "label": "HN discussion",
+       "url": "https://news.ycombinator.com/item?id=51085553"
+      }
+     ],
+     "sources": [
+      "Hacker News"
+     ],
+     "areas": [],
+     "authors": [],
+     "score": 6.18,
+     "written_by": "claude-sonnet-5-5"
+    }
+   ]
+  }
+ ],
+ "alerts": []
+}
