@@ -1,0 +1,218 @@
+{
+ "date": "2026-12-29",
+ "digests": [
+  {
+   "at": "2026-12-29T13:40:15+01:00",
+   "meta": {
+    "scanned": {
+     "arXiv": 2000,
+     "Quanta": 0,
+     "Hacker News": 67,
+     "Hugging Face": 2,
+     "Anthropic": 0,
+     "OpenAI": 0,
+     "Google DeepMind": 0,
+     "Meta AI": 0,
+     "Mistral": 0
+    },
+    "unavailable": [],
+    "model_problem": "",
+    "cost_usd": 0.0444
+   },
+   "stories": [
+    {
+     "id": "arxiv:2612.45201",
+     "headline": "New preprint claims the 1324-avoiding permutation count is not P-recursive",
+     "topics": [
+      "math"
+     ],
+     "badges": [],
+     "title": "1324-avoiding is not P-recursive",
+     "published": "2026-12-29T05:00:00+00:00",
+     "one_liner": "Rong-Hua Wang and Michael Zhong post a preprint claiming the number of permutations avoiding 1324 is not P-recursive, so its generating function is not D-finite.",
+     "why_it_matters": "The enumeration of 1324-avoiders is a well-known open problem in permutation patterns. A non-D-finiteness result would rule out a whole class of exact formulas.",
+     "primary": {
+      "url": "https://arxiv.org/abs/2612.45201",
+      "is_paper": true
+     },
+     "hook": "Can you count permutations that avoid 1324?",
+     "crazy_part": "The authors bound the sequence by skew indecomposable 1324-avoiders, encode them as walks with colour lists, and show every derivative of the generating function has a finite left limit at the radius of convergence. A criterion of Bell and Mishna then rules out D-finiteness.",
+     "flags": [
+      "Preprint: not peer reviewed yet",
+      "Long-standing problem; wait for expert checks of the probabilistic estimate"
+     ],
+     "verification": "preprint",
+     "verification_label": "Preprint (not peer reviewed)",
+     "hype_risk": "medium",
+     "links": [],
+     "sources": [
+      "arXiv"
+     ],
+     "areas": [
+      "combinatorics"
+     ],
+     "authors": [
+      "Rong-Hua Wang",
+      "Michael X. X. Zhong"
+     ],
+     "score": 7.8,
+     "written_by": "claude-sonnet-5-5"
+    },
+    {
+     "id": "arxiv:2612.44920",
+     "headline": "New preprint claims the F-conjecture on moduli of curves is false",
+     "topics": [
+      "math"
+     ],
+     "badges": [],
+     "title": "The F-conjecture is false",
+     "published": "2026-12-29T05:00:00+00:00",
+     "one_liner": "Valery Alexeev posts a preprint claiming the F-conjecture for the moduli space of genus 0 curves fails for large n, over a number field.",
+     "why_it_matters": "The F-conjecture is a central open question about curves on moduli spaces. A non-constructive counterexample would be a striking result for algebraic geometers.",
+     "primary": {
+      "url": "https://arxiv.org/abs/2612.44920",
+      "is_paper": true
+     },
+     "hook": "The final boss of moduli spaces just got attacked.",
+     "crazy_part": "The proof is not constructive. It enumerates the points of P^1 over k(t), assumes all the resulting rational curves are F-effective, gets an invariant measure on four-colorings, and derives a contradiction from the Hesse configuration.",
+     "flags": [
+      "Preprint: not peer reviewed yet",
+      "Famous conjecture; check for expert reaction",
+      "A companion paper gives counterexamples only in positive characteristic"
+     ],
+     "verification": "preprint",
+     "verification_label": "Preprint (not peer reviewed)",
+     "hype_risk": "medium",
+     "links": [],
+     "sources": [
+      "arXiv"
+     ],
+     "areas": [
+      "algebraic geometry",
+      "dynamical systems",
+      "number theory"
+     ],
+     "authors": [
+      "Valery Alexeev"
+     ],
+     "score": 7.8,
+     "written_by": "claude-sonnet-5-5"
+    },
+    {
+     "id": "arxiv:2612.44961",
+     "headline": "Preprint disproves the bounded-or-linear conjecture for poset saturation numbers",
+     "topics": [
+      "math"
+     ],
+     "badges": [],
+     "title": "The Bounded-Linear Dichotomy in Poset Saturation is False",
+     "published": "2026-12-29T05:00:00+00:00",
+     "one_liner": "Maria-Romina Ivan and Sean Jaffe report a 5-point poset whose saturation number is of order square root of n, disproving a main conjecture.",
+     "why_it_matters": "The conjecture said saturation numbers are either bounded or at least linear in n. It had been proven for all posets on up to 4 points, so 4 is the exact threshold.",
+     "primary": {
+      "url": "https://arxiv.org/abs/2612.44961",
+      "is_paper": true
+     },
+     "hook": "Is it bounded or linear? Neither.",
+     "crazy_part": "A 5-point poset has saturation number Theta(sqrt n), sitting strictly between bounded and linear.",
+     "flags": [
+      "Preprint: not peer reviewed yet"
+     ],
+     "verification": "preprint",
+     "verification_label": "Preprint (not peer reviewed)",
+     "hype_risk": "low",
+     "links": [],
+     "sources": [
+      "arXiv"
+     ],
+     "areas": [
+      "combinatorics"
+     ],
+     "authors": [
+      "Maria-Romina Ivan",
+      "Sean Jaffe"
+     ],
+     "score": 6.5,
+     "written_by": "claude-sonnet-5-5"
+    },
+    {
+     "id": "arxiv:2612.43846",
+     "headline": "Short disproof of Erdős Problem 113 uses an argument found by AI",
+     "topics": [
+      "math"
+     ],
+     "badges": [],
+     "title": "A very short disproof of Erdős Problem #113",
+     "published": "2026-12-29T05:00:00+00:00",
+     "one_liner": "Zichao Dong posts a short note giving a disproof of an Erdős-Simonovits conjecture, combining a known construction with a first-moment argument discovered by AI.",
+     "why_it_matters": "It adds to the stream of Erdős problems where AI contributes real arguments. The conjecture was already disproved by Janzer, so the novelty is the shortness.",
+     "primary": {
+      "url": "https://arxiv.org/abs/2612.43846",
+      "is_paper": true
+     },
+     "hook": "An AI found part of this proof of an Erdős problem.",
+     "crazy_part": "The conjecture linked ex(n, H) = O(n^(3/2)) to 2-degeneracy. The new disproof is very short and uses a first-moment argument discovered by AI.",
+     "flags": [
+      "Preprint: not peer reviewed yet",
+      "The note does not say how the AI was used or how much of the argument it supplied"
+     ],
+     "verification": "preprint",
+     "verification_label": "Preprint (not peer reviewed)",
+     "hype_risk": "medium",
+     "links": [],
+     "sources": [
+      "arXiv"
+     ],
+     "areas": [
+      "combinatorics"
+     ],
+     "authors": [
+      "Zichao Dong"
+     ],
+     "score": 7.8,
+     "written_by": "claude-sonnet-5-5"
+    },
+    {
+     "id": "arxiv:2612.44579",
+     "headline": "Preprint proves the Ramsey number of three even cycles C4, C6, C8 is 12",
+     "topics": [
+      "math"
+     ],
+     "badges": [],
+     "title": "The Ramsey number R(C₄,C₆,C₈)=12",
+     "published": "2026-12-29T05:00:00+00:00",
+     "one_liner": "Zehui Shao and coauthors claim R(C4,C6,C8)=12, using structural bounds plus nine independently checked unsatisfiability certificates.",
+     "why_it_matters": "It is an exact multicolour Ramsey number, which is rare. It mixes hand arguments with SAT certificates.",
+     "primary": {
+      "url": "https://arxiv.org/abs/2612.44579",
+      "is_paper": true
+     },
+     "hook": "What is R(C4, C6, C8)?",
+     "crazy_part": "The lower bound is an explicit colouring of K11. The upper bound uses structural arguments plus nine SAT certificates of unsatisfiability.",
+     "flags": [
+      "Preprint: not peer reviewed yet"
+     ],
+     "verification": "preprint",
+     "verification_label": "Preprint (not peer reviewed)",
+     "hype_risk": "low",
+     "links": [],
+     "sources": [
+      "arXiv"
+     ],
+     "areas": [
+      "combinatorics"
+     ],
+     "authors": [
+      "Zehui Shao",
+      "Hanxin Jiang",
+      "Xiaodong Xu",
+      "Shaohui Wang"
+     ],
+     "score": 6.5,
+     "written_by": "claude-sonnet-5-5"
+    }
+   ]
+  }
+ ],
+ "alerts": []
+}
