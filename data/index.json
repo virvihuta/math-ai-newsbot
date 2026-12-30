@@ -1,6 +1,12 @@
 {
- "updated": "2026-12-29T13:40:15+01:00",
+ "updated": "2026-12-30T12:56:34+01:00",
  "days": [
+  {
+   "date": "2026-12-30",
+   "stories": 5,
+   "has_digest": true,
+   "alerts": 0
+  },
   {
    "date": "2026-12-29",
    "stories": 5,

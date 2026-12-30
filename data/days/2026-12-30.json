@@ -1,0 +1,222 @@
+{
+ "date": "2026-12-30",
+ "digests": [
+  {
+   "at": "2026-12-30T12:56:34+01:00",
+   "meta": {
+    "scanned": {
+     "arXiv": 973,
+     "Quanta": 0,
+     "Hacker News": 72,
+     "Hugging Face": 13,
+     "Anthropic": 0,
+     "OpenAI": 0,
+     "Google DeepMind": 0,
+     "Meta AI": 0,
+     "Mistral": 0
+    },
+    "unavailable": [],
+    "model_problem": "",
+    "cost_usd": 0.0506
+   },
+   "stories": [
+    {
+     "id": "hn:51103319",
+     "headline": "Repository claims Lean proofs of Langlands reciprocity and Grand Riemann Hypothesis",
+     "topics": [
+      "math"
+     ],
+     "badges": [
+      "unverified"
+     ],
+     "title": "Claimed Lean Proofs of Langlands Reciprocity, Grand Riemann, etc.",
+     "published": "2026-12-29T13:22:29+00:00",
+     "one_liner": "A GitHub repository titled as claiming Lean proofs of Langlands reciprocity and the Grand Riemann Hypothesis is circulating on Hacker News, with no accompanying text.",
+     "why_it_matters": "If real, a Lean-checked proof of either would be historic. Right now it is only a title and a repo, so verify before posting.",
+     "primary": {
+      "url": "https://github.com/constantterm/gln/tree/main",
+      "is_paper": true
+     },
+     "hook": "Did someone just claim Lean proofs of Langlands?",
+     "crazy_part": "The repository's title claims Lean proofs of Langlands reciprocity and the Grand Riemann Hypothesis, and a related Hacker News post has 323 points and 213 comments.",
+     "flags": [
+      "Only one source so far",
+      "Extraordinary claim from an unknown source with no text or expert confirmation",
+      "Check that the Lean code compiles and the statements match the real theorems, with no sorries or added axioms"
+     ],
+     "verification": "community_discussion",
+     "verification_label": "Community discussion",
+     "hype_risk": "high",
+     "links": [
+      {
+       "label": "HN discussion",
+       "url": "https://news.ycombinator.com/item?id=51103319"
+      }
+     ],
+     "sources": [
+      "Hacker News"
+     ],
+     "areas": [],
+     "authors": [],
+     "score": 7.61,
+     "written_by": "claude-sonnet-5-5"
+    },
+    {
+     "id": "arxiv:2612.46441",
+     "headline": "Note simplifies OpenAI's proof of Talagrand's threshold conjecture and improves its constant",
+     "topics": [
+      "math"
+     ],
+     "badges": [],
+     "title": "Fractional vs. expectation thresholds: An exposition of a variation of OpenAI's proof of Talagrand's Conjecture",
+     "published": "2026-12-30T05:00:00+00:00",
+     "one_liner": "Fischer and Person post an exposition of OpenAI's proof of Talagrand's expectation-threshold conjecture. They simplify steps, improve the constant and show it cannot go below 6/5.",
+     "why_it_matters": "It ties a 2010 combinatorics conjecture to an AI-lab result. It reports that the conjecture was proven by OpenAI in 2026 with constant 25·512⁴, now improved.",
+     "primary": {
+      "url": "https://arxiv.org/abs/2612.46441",
+      "is_paper": true
+     },
+     "hook": "Talagrand's 2010 conjecture fell to OpenAI. How?",
+     "crazy_part": "OpenAI's constant was 25·512⁴. This note improves it considerably and shows by example that the constant can't be smaller than 6/5.",
+     "flags": [
+      "Preprint: not peer reviewed yet",
+      "The OpenAI proof itself is described only through this note's text, so check OpenAI's own source"
+     ],
+     "verification": "preprint",
+     "verification_label": "Preprint (not peer reviewed)",
+     "hype_risk": "medium",
+     "links": [],
+     "sources": [
+      "arXiv"
+     ],
+     "areas": [
+      "combinatorics"
+     ],
+     "authors": [
+      "Thomas Fischer",
+      "Yury Person"
+     ],
+     "score": 7.8,
+     "written_by": "claude-sonnet-5-5"
+    },
+    {
+     "id": "arxiv:2612.45399",
+     "headline": "New proof claims x⁴+y⁵=z¹¹ has no coprime solutions",
+     "topics": [
+      "math"
+     ],
+     "badges": [],
+     "title": "The generalized Fermat equation x⁴+y⁵=zᵖ",
+     "published": "2026-12-30T05:00:00+00:00",
+     "one_liner": "Fumito Chiba claims x⁴+y⁵=z¹¹ has no pairwise coprime nonzero integer solutions, using the modular method and a hypergeometric motive.",
+     "why_it_matters": "It extends solved cases of the generalized Fermat equation to a signature that two recent surveys do not list. The abstract also mentions an OpenAI Lean proof of Beal's conjecture released afterwards.",
+     "primary": {
+      "url": "https://arxiv.org/abs/2612.45399",
+      "is_paper": true
+     },
+     "hook": "Can x⁴+y⁵=z¹¹ have a coprime solution?",
+     "crazy_part": "The author attaches a rank-two hypergeometric motive over Q(√5) as a Frey object. After the work was done, OpenAI reportedly released a Lean proof of Beal's conjecture, which would imply this case.",
+     "flags": [
+      "Preprint: not peer reviewed yet",
+      "The abstract's mention of an OpenAI Lean proof of Beal's conjecture is unverified here; check it separately"
+     ],
+     "verification": "preprint",
+     "verification_label": "Preprint (not peer reviewed)",
+     "hype_risk": "medium",
+     "links": [],
+     "sources": [
+      "arXiv"
+     ],
+     "areas": [
+      "number theory"
+     ],
+     "authors": [
+      "Fumito Chiba"
+     ],
+     "score": 7.8,
+     "written_by": "claude-sonnet-5-5"
+    },
+    {
+     "id": "arxiv:2612.46683",
+     "headline": "New preprint claims sharp growth rate for multicolour Ramsey numbers",
+     "topics": [
+      "math"
+     ],
+     "badges": [
+      "unverified"
+     ],
+     "title": "The logarithm of the multicolour Ramsey number Rᵣ(k) has order of magnitude rk log r",
+     "published": "2026-12-30T05:00:00+00:00",
+     "one_liner": "Gang Yang and Yaping Mao claim R_r(k)-1 ≥ r^(rk/80) for all r≥2, k≥3. With the Erdős–Szekeres upper bound, this gives log R_r(k)=Θ(rk log r).",
+     "why_it_matters": "It would settle the order of magnitude of the logarithm of multicolour Ramsey numbers uniformly in r and k.",
+     "primary": {
+      "url": "https://arxiv.org/abs/2612.46683",
+      "is_paper": true
+     },
+     "hook": "The final boss of Ramsey theory just took a hit?",
+     "crazy_part": "The claimed lower bound r^(rk/80) matches the classical Erdős–Szekeres upper bound up to the constant in the exponent, which pins down log R_r(k) as Θ(rk log r).",
+     "flags": [
+      "Preprint: not peer reviewed yet",
+      "Claims progress on a famous open problem: wait for expert reaction",
+      "Authors not widely known for Ramsey theory, and the result is a strong one"
+     ],
+     "verification": "preprint",
+     "verification_label": "Preprint (not peer reviewed)",
+     "hype_risk": "high",
+     "links": [],
+     "sources": [
+      "arXiv"
+     ],
+     "areas": [
+      "combinatorics"
+     ],
+     "authors": [
+      "Gang Yang",
+      "Yaping Mao"
+     ],
+     "score": 9.1,
+     "written_by": "claude-sonnet-5-5"
+    },
+    {
+     "id": "arxiv:2612.45703",
+     "headline": "Preprint claims counterexamples to the Massey Vanishing Conjecture for odd primes",
+     "topics": [
+      "math"
+     ],
+     "badges": [],
+     "title": "Counterexamples to the Massey Vanishing Conjecture for odd primes",
+     "published": "2026-12-30T05:00:00+00:00",
+     "one_liner": "Mináč, Tân and Tho construct fields and characters where a defined Massey product ⟨a,b,c,a⟩ does not contain zero, disproving the conjecture of Mináč and Tân.",
+     "why_it_matters": "It would also answer negatively a question of Merkurjev and Scavia on formal Hilbert 90. The proof computes the bidegree of a resultant in two ways.",
+     "primary": {
+      "url": "https://arxiv.org/abs/2612.45703",
+      "is_paper": true
+     },
+     "hook": "Can you disprove your own conjecture?",
+     "crazy_part": "The authors include one of the conjecture's own originators, and for p=3 they give an explicit example over the function field of a product of two Severi–Brauer surfaces over Q(μ₃).",
+     "flags": [
+      "Preprint: not peer reviewed yet"
+     ],
+     "verification": "preprint",
+     "verification_label": "Preprint (not peer reviewed)",
+     "hype_risk": "low",
+     "links": [],
+     "sources": [
+      "arXiv"
+     ],
+     "areas": [
+      "number theory"
+     ],
+     "authors": [
+      "Jan Minac",
+      "Nguyen Duy Tan",
+      "Nguyen Xuan Tho"
+     ],
+     "score": 9.1,
+     "written_by": "claude-sonnet-5-5"
+    }
+   ]
+  }
+ ],
+ "alerts": []
+}
