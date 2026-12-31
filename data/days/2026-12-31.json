@@ -1,0 +1,219 @@
+{
+ "date": "2026-12-31",
+ "digests": [
+  {
+   "at": "2026-12-31T13:24:42+01:00",
+   "meta": {
+    "scanned": {
+     "arXiv": 1035,
+     "Quanta": 0,
+     "Hacker News": 62,
+     "Hugging Face": 8,
+     "Anthropic": 0,
+     "OpenAI": 0,
+     "Google DeepMind": 0,
+     "Meta AI": 0,
+     "Mistral": 0
+    },
+    "unavailable": [],
+    "model_problem": "",
+    "cost_usd": 0.0445
+   },
+   "stories": [
+    {
+     "id": "arxiv:2612.49002",
+     "headline": "Preprint claims proof of Stanley's 1972 conjecture on symmetric P-partitions",
+     "topics": [
+      "math"
+     ],
+     "badges": [],
+     "title": "A Proof of Stanley's P-Partition Conjecture",
+     "published": "2026-12-31T05:00:00+00:00",
+     "one_liner": "Teresa Xueshan Li, Yong Liao and Houyi Yu post a proof of Stanley's 1972 conjecture: symmetric P-partition generating functions are exactly the skew Schur functions.",
+     "why_it_matters": "If correct, it settles a 50-year-old question in algebraic combinatorics linking posets to Schur functions. The authors say it also gives Malvenuto's conjecture and answers questions of McNamara and Ward.",
+     "primary": {
+      "url": "https://arxiv.org/abs/2612.49002",
+      "is_paper": true
+     },
+     "hook": "What if symmetry alone could force a shape?",
+     "crazy_part": "The paper claims that if a poset's P-partition generating function is symmetric, it must be a skew Schur function. The proof rebuilds the rows and columns of the skew diagram from that symmetry alone.",
+     "flags": [
+      "Preprint: not peer reviewed yet",
+      "Long-standing conjecture, so wait for expert checking"
+     ],
+     "verification": "preprint",
+     "verification_label": "Preprint (not peer reviewed)",
+     "hype_risk": "medium",
+     "links": [],
+     "sources": [
+      "arXiv"
+     ],
+     "areas": [
+      "combinatorics"
+     ],
+     "authors": [
+      "Teresa Xueshan Li",
+      "Yong Liao",
+      "Houyi Yu"
+     ],
+     "score": 9.1,
+     "written_by": "claude-sonnet-5-5"
+    },
+    {
+     "id": "arxiv:2612.49086",
+     "headline": "New elliptic curve over C(t) claimed to have Mordell-Weil rank 76",
+     "topics": [
+      "math"
+     ],
+     "badges": [],
+     "title": "An elliptic curve over ℂ(t) of Mordell-Weil rank 76",
+     "published": "2026-12-31T05:00:00+00:00",
+     "one_liner": "Kyu-Hwan Lee and Yilong Zhang construct a degree 216 polynomial f so that y²=x³+f(t) has rank 76 over C(t), beating the previous record of 68.",
+     "why_it_matters": "It is a new record for rank of elliptic curves over function fields. The previous record of 68 came from Shioda in 1992.",
+     "primary": {
+      "url": "https://arxiv.org/abs/2612.49086",
+      "is_paper": true
+     },
+     "hook": "Shioda's rank record stood since 1992. What beat it?",
+     "crazy_part": "The old record of 68 came from the curve y²=x³+t³⁶⁰+1. The new construction uses a degree 216 polynomial and reaches rank 76.",
+     "flags": [
+      "Preprint: not peer reviewed yet"
+     ],
+     "verification": "preprint",
+     "verification_label": "Preprint (not peer reviewed)",
+     "hype_risk": "low",
+     "links": [],
+     "sources": [
+      "arXiv"
+     ],
+     "areas": [
+      "algebraic geometry",
+      "number theory"
+     ],
+     "authors": [
+      "Kyu-Hwan Lee",
+      "Yilong Zhang"
+     ],
+     "score": 9.1,
+     "written_by": "claude-sonnet-5-5"
+    },
+    {
+     "id": "arxiv:2612.47247",
+     "headline": "Preprint claims multiplication is definable from addition and Collatz reachability",
+     "topics": [
+      "math"
+     ],
+     "badges": [
+      "unverified"
+     ],
+     "title": "Multiplication is Definable from Addition and Collatz Reachability",
+     "published": "2026-12-31T05:00:00+00:00",
+     "one_liner": "Madhav Dhiman claims that multiplication is first-order definable in the structure of the naturals with addition, order and Collatz reachability, making its theory undecidable.",
+     "why_it_matters": "It would be a first undecidability result tied to the canonical Collatz map. The author says it does not show the Collatz Conjecture itself is undecidable.",
+     "primary": {
+      "url": "https://arxiv.org/abs/2612.47247",
+      "is_paper": true
+     },
+     "hook": "Can the Collatz map encode multiplication?",
+     "crazy_part": "The paper claims that with only addition, order and Collatz reachability, multiplication becomes definable. Then the theory is Turing-equivalent to true arithmetic.",
+     "flags": [
+      "Preprint: not peer reviewed yet",
+      "Claims progress on a famous open problem by a single author: wait for expert reaction",
+      "Single author on a Collatz-related topic; the claim is about the theory, not the conjecture, and headlines may oversell it"
+     ],
+     "verification": "preprint",
+     "verification_label": "Preprint (not peer reviewed)",
+     "hype_risk": "high",
+     "links": [],
+     "sources": [
+      "arXiv"
+     ],
+     "areas": [
+      "logic",
+      "number theory"
+     ],
+     "authors": [
+      "Madhav Dhiman"
+     ],
+     "score": 6.5,
+     "written_by": "claude-sonnet-5-5"
+    },
+    {
+     "id": "arxiv:2612.47359",
+     "headline": "Preprint shows queue-number is not bounded by stack-number in graphs",
+     "topics": [
+      "math"
+     ],
+     "badges": [],
+     "title": "Queue-number is not bounded by stack-number or by a polynomial in treewidth",
+     "published": "2026-12-31T05:00:00+00:00",
+     "one_liner": "Marcos Martín Salvador and David Wood show that 3-stack graphs have unbounded queue-number, completing a 1992 question of Heath, Leighton and Rosenberg.",
+     "why_it_matters": "It completes the resolution of whether stack-number and queue-number bound each other. It also gives a super-polynomial lower bound on queue-number in terms of treewidth.",
+     "primary": {
+      "url": "https://arxiv.org/abs/2612.47359",
+      "is_paper": true
+     },
+     "hook": "Stacks or queues: which is more powerful?",
+     "crazy_part": "A 1992 question asked whether either parameter bounds the other. Both directions now fail: 4-queue graphs have unbounded stack-number, and 3-stack graphs have unbounded queue-number.",
+     "flags": [
+      "Preprint: not peer reviewed yet"
+     ],
+     "verification": "preprint",
+     "verification_label": "Preprint (not peer reviewed)",
+     "hype_risk": "low",
+     "links": [],
+     "sources": [
+      "arXiv"
+     ],
+     "areas": [
+      "combinatorics"
+     ],
+     "authors": [
+      "Marcos Mart\\'in Salvador",
+      "David R. Wood"
+     ],
+     "score": 7.8,
+     "written_by": "claude-sonnet-5-5"
+    },
+    {
+     "id": "arxiv:2612.47944",
+     "headline": "Preprint proves modulus-7 Borwein conjecture for most cases, and finds it fails for n=2,3",
+     "topics": [
+      "math"
+     ],
+     "badges": [],
+     "title": "The modulus-7 Borwein conjecture",
+     "published": "2026-12-31T05:00:00+00:00",
+     "one_liner": "Alexander Dorokhin proves the Wang-Krattenthaler sign conjecture for n=1 and all n≥4, and shows it fails for n=2 and 3.",
+     "why_it_matters": "It combines Ramanujan's 7-dissection, circle method, saddle-point analysis and interval arithmetic in a sign-pattern problem. Small cases are verified by exact computation.",
+     "primary": {
+      "url": "https://arxiv.org/abs/2612.47944",
+      "is_paper": true
+     },
+     "hook": "Can a sign pattern fail only at n=2 and 3?",
+     "crazy_part": "The conjecture holds for n=1 and every n≥4, but fails for n=2 and n=3. The proof certifies constants in interval arithmetic and checks n≤1000 by exact computation.",
+     "flags": [
+      "Preprint: not peer reviewed yet"
+     ],
+     "verification": "preprint",
+     "verification_label": "Preprint (not peer reviewed)",
+     "hype_risk": "medium",
+     "links": [],
+     "sources": [
+      "arXiv"
+     ],
+     "areas": [
+      "combinatorics",
+      "number theory"
+     ],
+     "authors": [
+      "Alexander Dorokhin"
+     ],
+     "score": 7.8,
+     "written_by": "claude-sonnet-5-5"
+    }
+   ]
+  }
+ ],
+ "alerts": []
+}
