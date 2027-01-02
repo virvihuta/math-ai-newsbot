@@ -1,0 +1,69 @@
+{
+ "date": "2027-01-02",
+ "digests": [
+  {
+   "at": "2027-01-02T12:33:11+01:00",
+   "meta": {
+    "scanned": {
+     "arXiv": 0,
+     "Quanta": 0,
+     "Hacker News": 57,
+     "Hugging Face": 6,
+     "Anthropic": 0,
+     "OpenAI": 0,
+     "Google DeepMind": 0,
+     "Meta AI": 0,
+     "Mistral": 0
+    },
+    "unavailable": [],
+    "model_problem": "",
+    "cost_usd": 0.0085
+   },
+   "stories": [
+    {
+     "id": "hn:51144680",
+     "headline": "Blog post says a thesis problem has probably been solved",
+     "topics": [
+      "math"
+     ],
+     "badges": [
+      "unverified"
+     ],
+     "title": "Welp, my thesis problem is probably solved now",
+     "published": "2027-01-01T09:35:36+00:00",
+     "one_liner": "A blog post titled \"Welp, my thesis problem is probably solved now\" is drawing attention on Hacker News. No details are available beyond the title.",
+     "why_it_matters": "The text gives no details about the problem or who solved it. Without a primary source there is nothing to verify yet.",
+     "primary": {
+      "url": "https://juliptic.github.io/posts/2026/12/welp/",
+      "is_paper": false
+     },
+     "hook": "What happens when your thesis problem gets solved?",
+     "crazy_part": "A grad student's blog post titled \"Welp, my thesis problem is probably solved now\" drew 243 points and 203 comments on Hacker News.",
+     "flags": [
+      "No primary source found: the link is coverage, not the paper",
+      "Only one source so far",
+      "The candidate has no text beyond the title, so the problem, the solver and the method are unknown.",
+      "Read the blog post first and find the actual paper before making any claim."
+     ],
+     "verification": "community_discussion",
+     "verification_label": "Community discussion",
+     "hype_risk": "high",
+     "links": [
+      {
+       "label": "HN discussion",
+       "url": "https://news.ycombinator.com/item?id=51144680"
+      }
+     ],
+     "sources": [
+      "Hacker News"
+     ],
+     "areas": [],
+     "authors": [],
+     "score": 7.86,
+     "written_by": "claude-sonnet-5-5"
+    }
+   ]
+  }
+ ],
+ "alerts": []
+}

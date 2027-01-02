@@ -1,6 +1,12 @@
 {
- "updated": "2027-01-01T13:53:33+01:00",
+ "updated": "2027-01-02T12:33:11+01:00",
  "days": [
+  {
+   "date": "2027-01-02",
+   "stories": 1,
+   "has_digest": true,
+   "alerts": 0
+  },
   {
    "date": "2027-01-01",
    "stories": 5,
